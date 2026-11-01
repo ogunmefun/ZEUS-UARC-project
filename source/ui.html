@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RITA Intelligence Console</title>
+  <meta name="description" content="A local Ollama-powered console for report analysis and source-backed answers." />
+  <style>
+    :root { --bg:#06111d; --bg2:#0a1c30; --panel:rgba(8,20,35,.88); --line:rgba(148,163,184,.14); --text:#f8fafc; --muted:#94a3b8; --accent:#f97316; --cool:#22d3ee; --good:#34d399; --warn:#facc15; --bad:#fb7185; --shadow:0 28px 70px rgba(0,0,0,.34); --radius:24px; --mono:"Consolas","SFMono-Regular",ui-monospace,monospace; --sans:"Segoe UI Variable","Segoe UI","Aptos",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:var(--sans); color:var(--text); background:radial-gradient(circle at 12% 14%, rgba(34,211,238,.12), transparent 28%), radial-gradient(circle at 88% 8%, rgba(249,115,22,.12), transparent 24%), linear-gradient(180deg, var(--bg) 0%, #081624 55%, var(--bg2) 100%); overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; background-image:linear-gradient(rgba(148,163,184,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.03) 1px, transparent 1px); background-size:42px 42px; mask-image:linear-gradient(180deg, rgba(255,255,255,.55), transparent 92%); }
+    .shell { position:relative; z-index:1; width:min(1480px, calc(100% - 24px)); margin:14px auto 28px; display:grid; gap:10px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); backdrop-filter:blur(16px); min-width:0; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 20px; position:relative; overflow:hidden; }
+    .topbar::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:linear-gradient(135deg, rgba(34,211,238,.28), rgba(249,115,22,.34), transparent 72%); -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+    .brand { display:flex; align-items:center; gap:14px; min-width:0; }
+    .mark { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-weight:800; letter-spacing:.08em; color:#fff7ed; background:linear-gradient(145deg, #f97316, #f59e0b); box-shadow:inset 0 1px 0 rgba(255,255,255,.24), 0 14px 28px rgba(249,115,22,.24); }
+    .brand strong, .brand span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand strong { font-size:.98rem; letter-spacing:.08em; text-transform:uppercase; }
+    .brand span { margin-top:4px; color:var(--muted); font-size:.86rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+    .chip, .meta, .status-pill { display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); font-size:.82rem; color:#dbeafe; min-width:0; }
+    .chip strong, .meta, .status-pill, .status-row strong, .source-path, .answer-p, .snippet, .history-chip { overflow-wrap:anywhere; word-break:break-word; }
+    .live { background:rgba(34,211,238,.08); border-color:rgba(34,211,238,.18); }
+    .dot { width:9px; height:9px; border-radius:999px; background:var(--good); box-shadow:0 0 0 6px rgba(52,211,153,.12); flex:0 0 auto; }
+    .console { display:grid; grid-template-columns:minmax(0,1.24fr) minmax(340px,.76fr); gap:10px; align-items:start; }
+    .main, .side { display:grid; gap:10px; min-width:0; }
+    .card-body { padding:18px; }
+    .eyebrow { display:inline-flex; padding:8px 12px; border-radius:999px; background:rgba(249,115,22,.1); border:1px solid rgba(249,115,22,.18); color:#fed7aa; letter-spacing:.08em; text-transform:uppercase; font-size:.76rem; margin-bottom:12px; }
+    h1, h2, h3, h4, p { margin:0; }
+    h1 { font-size:clamp(1.8rem, 3vw, 2.7rem); line-height:.98; letter-spacing:-.05em; }
+    h2 { font-size:1.32rem; letter-spacing:-.04em; }
+    h3 { font-size:.92rem; letter-spacing:.08em; text-transform:uppercase; color:#fde68a; }
+    .subcopy { margin-top:8px; color:var(--muted); line-height:1.58; }
+    .banner { display:grid; gap:6px; margin:14px 0; padding:15px 16px; border-radius:18px; border:1px solid rgba(34,211,238,.16); background:linear-gradient(180deg, rgba(34,211,238,.08), rgba(255,255,255,.03)); }
+    .banner strong { color:#bae6fd; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+    .banner p { color:#dbeafe; line-height:1.56; }
+    .banner.warn { border-color:rgba(250,204,21,.2); background:linear-gradient(180deg, rgba(250,204,21,.08), rgba(255,255,255,.03)); }
+    .banner.warn strong { color:#fde68a; }
+    .banner.error { border-color:rgba(251,113,133,.22); background:linear-gradient(180deg, rgba(251,113,133,.08), rgba(255,255,255,.03)); }
+    .banner.error strong { color:#fecdd3; }
+    .composer { border-radius:22px; border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(13,24,42,.96), rgba(8,16,30,.98)); overflow:hidden; }
+    textarea { width:100%; min-height:170px; border:0; resize:vertical; padding:20px 22px; background:transparent; color:var(--text); font:inherit; font-size:1rem; line-height:1.66; outline:none; }
+    textarea::placeholder { color:#7c93ae; }
+    .controls, .toolbar, .meta-row, .history { display:flex; flex-wrap:wrap; gap:10px; }
+    .controls { align-items:center; padding:0 16px 16px; }
+    .field { display:inline-flex; align-items:center; gap:10px; padding:10px 13px; border-radius:16px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); color:var(--muted); font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; }
+    .field input { width:58px; border:0; background:transparent; color:var(--text); font:inherit; font-size:1rem; outline:none; }
+    .field input[type="text"] { width:168px; }
+    .hint { padding:10px 13px; border-radius:16px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); color:var(--muted); font-size:.82rem; }
+    .btn, .prompt, .history-chip { border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04); color:var(--text); border-radius:16px; padding:11px 14px; font:inherit; cursor:pointer; transition:transform .18s ease, border-color .18s ease, background .18s ease; }
+    .btn:hover, .btn:focus-visible, .prompt:hover, .prompt:focus-visible, .history-chip:hover, .history-chip:focus-visible { transform:translateY(-1px); border-color:rgba(34,211,238,.26); background:rgba(34,211,238,.08); outline:none; }
+    .primary { margin-left:auto; border:0; border-radius:18px; padding:13px 20px; font-weight:700; color:#111827; background:linear-gradient(145deg, #facc15, #f97316); box-shadow:0 16px 26px rgba(249,115,22,.24); }
+    .primary:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+    .status-pill::before { content:""; width:9px; height:9px; border-radius:999px; background:var(--good); box-shadow:0 0 0 6px rgba(52,211,153,.12); }
+    .status-pill.loading::before, .status-pill.warn::before { background:var(--warn); box-shadow:0 0 0 6px rgba(250,204,21,.12); }
+    .status-pill.error::before { background:var(--bad); box-shadow:0 0 0 6px rgba(251,113,133,.12); }
+    .box, .sources { border-radius:20px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02); min-width:0; max-width:100%; overflow-x:hidden; }
+    .box { min-height:250px; max-height:min(60vh, 730px); padding:20px; overflow-y:auto; }
+    .sources { display:grid; gap:12px; min-height:170px; max-height:min(58vh, 690px); padding:14px; overflow-y:auto; }
+    .empty { display:grid; align-content:start; gap:10px; color:var(--muted); }
+    .tag { display:inline-flex; width:fit-content; padding:8px 12px; border-radius:999px; background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.18); color:#bae6fd; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    .answer-rich { display:grid; gap:14px; min-width:0; max-width:100%; }
+    .answer-title { color:#fde68a; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem; }
+    .answer-p, .snippet { color:#e5eef9; line-height:1.72; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+    .answer-list, .snippet-list, .notes { margin:0; padding-left:20px; display:grid; gap:10px; color:#e5eef9; }
+    .answer-list li, .snippet-list li { overflow-wrap:anywhere; word-break:break-word; line-height:1.68; }
+    .snippet-block { min-width:0; max-width:100%; overflow:hidden; }
+    .source-card { display:grid; gap:10px; padding:16px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); min-width:0; }
+    .source-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; min-width:0; }
+    .source-top h4 { font-size:.98rem; line-height:1.44; }
+    .source-path { margin-top:4px; color:var(--muted); font-size:.78rem; line-height:1.48; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .s-tag { padding:6px 9px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); color:#dbeafe; font-size:.76rem; }
+    .expand { border:0; background:transparent; color:#7dd3fc; padding:0; text-align:left; font:inherit; cursor:pointer; }
+    .prompt-groups { display:grid; gap:12px; }
+    .prompt-group { display:grid; gap:10px; padding:15px; border-radius:20px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); }
+    .prompt-group p { color:var(--muted); line-height:1.54; font-size:.88rem; }
+    .prompt-list { display:grid; gap:10px; }
+    .prompt { width:100%; text-align:left; }
+    .status-list { display:grid; gap:12px; }
+    .status-row { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.06); min-width:0; }
+    .status-row:last-child { padding-bottom:0; border-bottom:0; }
+    .status-row span { color:var(--muted); }
+    .status-row strong { text-align:right; }
+    .footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 18px; color:var(--muted); font-size:.88rem; }
+    code, .mono { font-family:var(--mono); color:#e2e8f0; }
+    @media (max-width:1180px) { .console { grid-template-columns:1fr; } }
+    @media (max-width:760px) { .shell { width:min(100% - 18px, 100%); } .card, .footer { border-radius:22px; } .card-body { padding:16px; } .primary { width:100%; margin-left:0; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar card">
+      <div class="brand">
+        <div class="mark">R</div>
+        <div>
+          <strong>RITA Intelligence Console</strong>
+          <span>Ollama-backed analysis with direct answers, rescue fallbacks, and source verification</span>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip live"><span class="dot"></span><strong id="connectionChip">Connecting</strong></div>
+        <div class="chip"><span>Model</span><strong id="runtimeModelChip">llama3.2:3b</strong></div>
+        <div class="chip"><span>Docs</span><strong id="runtimeDocsChip">0</strong></div>
+        <div class="chip"><span>Startup</span><strong id="runtimeStartupChip">Pending</strong></div>
+      </div>
+    </header>
+
+    <section class="console">
+      <div class="main">
+        <section class="card card-body">
+          <div class="eyebrow">Mission Composer</div>
+          <h1>Ask for the answer. Keep the evidence attached.</h1>
+          <p class="subcopy">This console is tuned for focused Ollama briefings. Keep the question specific, keep TopK tight, and let the answer box and evidence deck work together.</p>
+          <div id="runtimeBanner" class="banner">
+            <strong id="runtimeBannerTitle">Checking runtime</strong>
+            <p id="runtimeBannerCopy">Connecting to the local API, checking the active model, and waiting for the saved index to become ready.</p>
+          </div>
+          <div class="composer">
+            <textarea id="q" placeholder="Example: What are the top 3 recurring causes in the reports? Give one sentence of evidence and one practical action for each."></textarea>
+            <div class="controls">
+              <label class="field" for="topk"><span>TopK</span><input id="topk" type="number" value="3" min="1" max="12" /></label>
+              <div class="hint">Best chance of direct Ollama answers: keep <code>TopK</code> between 1 and 2</div>
+              <button id="clearButton" class="btn" type="button">Clear</button>
+              <button id="askButton" class="btn primary" type="button">Run with Ollama</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-body">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;">
+            <div><h2>Answer Box</h2><p class="subcopy">Direct answer first, then ranked findings, then the action that matters most.</p></div>
+            <div id="answerState" class="status-pill idle">Standby</div>
+          </div>
+          <div class="meta-row" style="margin-bottom:12px;">
+            <div id="modeChip" class="meta">Mode: standby</div>
+            <div id="reasonChip" class="meta">Reason: none</div>
+            <div id="timingChip" class="meta">Query: -</div>
+            <div id="modelChip" class="meta">Model: llama3.2:3b</div>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px;">
+            <button id="copyAnswerButton" class="btn" type="button">Copy answer</button>
+            <button id="rerunLastButton" class="btn" type="button">Rerun last query</button>
+          </div>
+          <div id="answer" class="box empty"></div>
+        </section>
+
+        <section class="card card-body">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;">
+            <div><h2>Evidence Deck</h2><p class="subcopy">Matching snippets, file paths, pages, and scores from the active retrieval pass.</p></div>
+            <div id="metricBadge" class="status-pill idle">Awaiting evidence</div>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px;">
+            <label class="field" for="sourceFilterInput"><span>Filter</span><input id="sourceFilterInput" type="text" placeholder="filename" /></label>
+            <button id="clearFilterButton" class="btn" type="button">Clear filter</button>
+            <button id="copySourcesButton" class="btn" type="button">Copy sources</button>
+          </div>
+          <div id="sources" class="sources empty"></div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section class="card card-body">
+          <h2>Launch Prompts</h2>
+          <p class="subcopy" style="margin-bottom:16px;">These are tuned for better Ollama responses while preserving the answer box and evidence workflow.</p>
+          <div class="prompt-groups">
+            <section class="prompt-group"><h3>Executive Brief</h3><p>For direct answers with concrete takeaways.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="Give me a concise executive briefing on the most important themes in the reports. Use sections for direct answer, ranked findings, and recommended actions.">Executive briefing on major themes</button><button class="prompt" type="button" data-prompt="If I had only five minutes, what are the most important safety takeaways from this report collection? Keep it brief and concrete.">Five-minute safety takeaway</button><button class="prompt" type="button" data-prompt="Create an executive memo with a direct answer, evidence highlights, and recommended actions for the biggest risks surfaced in the reports.">Executive memo format</button><button class="prompt" type="button" data-prompt="Summarize the single biggest issue running through this corpus and explain why leadership should care right now.">Leadership attention memo</button></div></section>
+            <section class="prompt-group"><h3>Pattern Mining</h3><p>For recurring causes, comparisons, and ranked risk factors.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="What are the top 3 recurring causes in the reports? Give one sentence of evidence and one practical action for each.">Top recurring causes</button><button class="prompt" type="button" data-prompt="Compare pilot-related issues versus maintenance-related issues and explain which seems more prominent in the evidence.">Pilot vs maintenance comparison</button><button class="prompt" type="button" data-prompt="Build a ranked watchlist of the recurring hazards in this corpus, with one sentence of explanation and one mitigation step for each item.">Hazard watchlist</button><button class="prompt" type="button" data-prompt="Which risk factors appear across multiple reports even when the accidents themselves look different?">Cross-report risk factors</button></div></section>
+            <section class="prompt-group"><h3>Operations</h3><p>For training, prevention, and practical action.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="What are the most actionable lessons from these reports for preventing future incidents? Keep the recommendations specific.">Actionable prevention lessons</button><button class="prompt" type="button" data-prompt="What maintenance problems show up repeatedly, and what should operators do to reduce them?">Maintenance problems and fixes</button><button class="prompt" type="button" data-prompt="What training deficiencies appear most often in the reports, and how could they be addressed?">Training deficiencies</button><button class="prompt" type="button" data-prompt="If you were briefing a flight school, what are the first three training changes you would recommend based on these reports?">Flight school briefing</button></div></section>
+            <section class="prompt-group"><h3>Evidence Pressure Test</h3><p>For the strongest supporting proof rather than a broad sweep.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="Find the strongest examples of repeated risk factors and include source-backed evidence.">Repeated risk factors with evidence</button><button class="prompt" type="button" data-prompt="Give me the strongest source-backed examples of preventable mistakes found in these reports.">Preventable mistakes</button><button class="prompt" type="button" data-prompt="Using only the single strongest matching report, give a 3-bullet summary of the main issue, the cause, and the prevention lesson.">Single strongest report</button><button class="prompt" type="button" data-prompt="Show me the clearest evidence that poor decision-making contributed to accidents in this dataset.">Decision-making evidence</button></div></section>
+            <section class="prompt-group"><h3>Outliers</h3><p>For rare but severe issues that still deserve attention.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="What rare but high-severity patterns stand out in these reports, even if they are not the most common?">Rare but severe patterns</button><button class="prompt" type="button" data-prompt="Which reports contain the sharpest prevention lesson, and what makes them stand out from the rest?">Sharpest prevention lesson</button><button class="prompt" type="button" data-prompt="Are there any unusual maintenance, weather, or organizational factors that appear especially important despite showing up less often?">Unusual but important factors</button></div></section>
+            <section class="prompt-group"><h3>Easy Start</h3><p>For casual users who just want a strong first answer.</p><div class="prompt-list"><button class="prompt" type="button" data-prompt="Tell me the three biggest problems found in these reports and what should be done about each one.">Three biggest problems</button><button class="prompt" type="button" data-prompt="What keeps going wrong in these reports, in plain English?">Plain-English summary</button><button class="prompt" type="button" data-prompt="What should someone new to this dataset know first before reading the full reports?">What to know first</button></div></section>
+          </div>
+        </section>
+
+        <section class="card card-body">
+          <h2>System Snapshot</h2>
+          <p class="subcopy" style="margin-bottom:16px;">Live runtime details from the local API.</p>
+          <div class="status-list">
+            <div class="status-row"><span>Connection</span><strong id="connectionStatus">Connecting</strong></div>
+            <div class="status-row"><span>Index ready</span><strong id="indexReadyStatus">Unknown</strong></div>
+            <div class="status-row"><span>Model</span><strong id="runtimeModelStatus">llama3.2:3b</strong></div>
+            <div class="status-row"><span>Last query</span><strong id="lastQueryStatus">None</strong></div>
+            <div class="status-row"><span>Answer mode</span><strong id="answerModeStatus">Idle</strong></div>
+            <div class="status-row"><span>Fallback reason</span><strong id="fallbackReasonStatus">None</strong></div>
+            <div class="status-row"><span>Query time</span><strong id="queryTimeStatus">-</strong></div>
+            <div class="status-row"><span>Requested TopK</span><strong id="requestedTopkStatus">-</strong></div>
+            <div class="status-row"><span>Generation TopK</span><strong id="generationTopkStatus">-</strong></div>
+            <div class="status-row"><span>Visible sources</span><strong id="sourceCount">0</strong></div>
+            <div class="status-row"><span>Data path</span><strong id="dataPathStatus">-</strong></div>
+          </div>
+        </section>
+
+        <section class="card card-body">
+          <h2>Ollama Notes</h2>
+          <p class="subcopy" style="margin-bottom:14px;">Settings and tactics that keep functionality first.</p>
+          <ul class="notes">
+            <li>For the best chance of a direct model answer, keep <code>TopK</code> between 1 and 2 unless you truly need a wider evidence sweep.</li>
+            <li>The system caps the generation retrieval width separately from the evidence deck so the model stays leaner while the UI still shows the requested sources.</li>
+            <li>If Ollama runs out of free memory, the app keeps working by returning a structured retrieval rescue instead of a dead-end error.</li>
+          </ul>
+          <div class="meta-row" style="margin-top:14px;">
+            <div id="ctxChip" class="meta">Ctx: -</div>
+            <div id="predictChip" class="meta">Output: -</div>
+            <div id="timeoutChip" class="meta">Timeout: -</div>
+          </div>
+        </section>
+
+        <section class="card card-body">
+          <h2>Recent Queries</h2>
+          <p class="subcopy" style="margin-bottom:14px;">Saved in your browser for quick reruns.</p>
+          <div id="historyList" class="history"></div>
+          <div id="historyEmpty" class="subcopy">Recent prompts will appear here after you run a query.</div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer card">
+      <span>Runs locally at <code>http://127.0.0.1:8000</code> and keeps the answer box close to the query composer.</span>
+      <span>When the model cannot answer directly, the system falls back to structured evidence so functionality stays intact.</span>
+    </footer>
+  </main>
+  <script>
+    const STORAGE_KEY = "rita-query-history-v4";
+    const MAX_HISTORY = 10;
+    const POLL_MS = 5000;
+    const $ = id => document.getElementById(id);
+    const els = {
+      q: $("q"), topk: $("topk"), ask: $("askButton"), clear: $("clearButton"), answer: $("answer"), sources: $("sources"),
+      runtimeBanner: $("runtimeBanner"), runtimeBannerTitle: $("runtimeBannerTitle"), runtimeBannerCopy: $("runtimeBannerCopy"),
+      connectionChip: $("connectionChip"), runtimeModelChip: $("runtimeModelChip"), runtimeDocsChip: $("runtimeDocsChip"), runtimeStartupChip: $("runtimeStartupChip"),
+      answerState: $("answerState"), metric: $("metricBadge"), modeChip: $("modeChip"), reasonChip: $("reasonChip"), timingChip: $("timingChip"), modelChip: $("modelChip"),
+      connectionStatus: $("connectionStatus"), indexReadyStatus: $("indexReadyStatus"), runtimeModelStatus: $("runtimeModelStatus"), lastQueryStatus: $("lastQueryStatus"),
+      answerModeStatus: $("answerModeStatus"), fallbackReasonStatus: $("fallbackReasonStatus"), queryTimeStatus: $("queryTimeStatus"),
+      requestedTopkStatus: $("requestedTopkStatus"), generationTopkStatus: $("generationTopkStatus"), sourceCount: $("sourceCount"), dataPathStatus: $("dataPathStatus"),
+      ctxChip: $("ctxChip"), predictChip: $("predictChip"), timeoutChip: $("timeoutChip"),
+      historyList: $("historyList"), historyEmpty: $("historyEmpty"), sourceFilter: $("sourceFilterInput"), clearFilter: $("clearFilterButton"),
+      copyAnswer: $("copyAnswerButton"), copySources: $("copySourcesButton"), rerun: $("rerunLastButton")
+    };
+
+    let allSources = [];
+    let lastAnswer = "";
+    let lastQuery = null;
+    let runtimeState = null;
+
+    const escapeHtml = value => String(value || "").replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+    const basename = file => { const parts = String(file || "").split(/[\\/]/); return parts[parts.length - 1] || file || "Unknown file"; };
+    const truncateMiddle = (value, max) => {
+      const text = String(value || "");
+      if (!text) return "-";
+      if (text.length <= max) return text;
+      const side = Math.floor((max - 3) / 2);
+      return text.slice(0, side) + "..." + text.slice(-side);
+    };
+
+    function shortenAtBoundary(text, limit) {
+      const compact = String(text || "").replace(/\s+/g, " ").trim();
+      if (compact.length <= limit) return compact;
+      const stops = [". ", "! ", "? ", "; "].map(marker => compact.lastIndexOf(marker, limit));
+      const best = Math.max.apply(null, stops);
+      if (best > Math.floor(limit * 0.55)) return compact.slice(0, best + 1).trim();
+      const space = compact.lastIndexOf(" ", limit);
+      return space > Math.floor(limit * 0.55) ? compact.slice(0, space).trim() : compact.slice(0, limit).trim();
+    }
+
+    const friendlyMode = mode => ({
+      llm_answer: "LLM answer",
+      snippet_fallback: "Snippet fallback",
+      evidence_synthesis_fallback: "Evidence synthesis",
+      retrieval_rescue_fallback: "Retrieval rescue"
+    }[mode] || mode || "Unknown");
+
+    function friendlyReason(reason) {
+      const text = String(reason || "").toLowerCase();
+      if (!text) return "None";
+      if (text.includes("requires more system memory") || text.includes("not enough memory")) return "LLM memory limit";
+      if (text.includes("timed out")) return "LLM timeout";
+      return "LLM fallback";
+    }
+
+    function setState(kind, label) {
+      els.answerState.className = "status-pill " + kind;
+      els.answerState.textContent = label;
+    }
+
+    function setMetric(kind, label) {
+      els.metric.className = "status-pill " + kind;
+      els.metric.textContent = label;
+    }
+
+    function renderBanner(kind, title, copy) {
+      els.runtimeBanner.className = "banner " + kind;
+      els.runtimeBannerTitle.textContent = title;
+      els.runtimeBannerCopy.textContent = copy;
+    }
+
+    function setPrompt(text) {
+      els.q.value = text;
+      els.q.focus();
+      els.q.setSelectionRange(els.q.value.length, els.q.value.length);
+    }
+
+    function updateAsk(runtime) {
+      if (!runtime) return;
+      if (runtime.index_error) {
+        els.ask.disabled = true;
+        els.ask.textContent = "Startup blocked";
+        return;
+      }
+      if (!runtime.index_ready) {
+        els.ask.disabled = true;
+        els.ask.textContent = "Index loading";
+        return;
+      }
+      els.ask.disabled = false;
+      els.ask.textContent = "Run with Ollama";
+    }
+
+    function renderEmptyAnswer(title, copy) {
+      els.answer.className = "box empty";
+      els.answer.innerHTML = '<span class="tag">Answer standby</span><h3>' + escapeHtml(title) + '</h3><p class="subcopy">' + escapeHtml(copy) + "</p>";
+    }
+
+    function bulletCandidates(text) {
+      return String(text || "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(/\s+-\s+/)
+        .map(part => part.trim())
+        .filter(part => part.length > 12);
+    }
+
+    function renderList(items, ordered) {
+      const tag = ordered ? "ol" : "ul";
+      return "<" + tag + ' class="answer-list">' + items.map(item => "<li>" + escapeHtml(item) + "</li>").join("") + "</" + tag + ">";
+    }
+
+    function formatAnswerHtml(raw) {
+      const text = String(raw || "").replace(/\r/g, "").trim();
+      if (!text) return "";
+      const blocks = text.split(/\n{2,}/).map(block => block.trim()).filter(Boolean);
+      const html = [];
+
+      blocks.forEach(block => {
+        const lines = block.split("\n").map(line => line.trim()).filter(Boolean);
+        if (!lines.length) return;
+
+        const allBullets = lines.every(line => /^\d+\.\s+/.test(line) || /^[-*]\s+/.test(line));
+        if (allBullets) {
+          html.push(renderList(lines.map(line => line.replace(/^(\d+\.\s+|[-*]\s+)/, "").trim()), /^\d+\.\s+/.test(lines[0])));
+          return;
+        }
+
+        const first = lines[0];
+        if (lines.length > 1 && first.endsWith(":") && first.length < 90) {
+          html.push('<h3 class="answer-title">' + escapeHtml(first.replace(/:$/, "")) + "</h3>");
+          const rest = lines.slice(1);
+          const restBullets = rest.every(line => /^\d+\.\s+/.test(line) || /^[-*]\s+/.test(line));
+          if (restBullets) {
+            html.push(renderList(rest.map(line => line.replace(/^(\d+\.\s+|[-*]\s+)/, "").trim()), /^\d+\.\s+/.test(rest[0])));
+          } else {
+            rest.forEach(line => html.push('<p class="answer-p">' + escapeHtml(line) + "</p>"));
+          }
+          return;
+        }
+
+        const candidates = bulletCandidates(block);
+        if (candidates.length >= 4) {
+          html.push(renderList(candidates, false));
+          return;
+        }
+
+        lines.forEach(line => {
+          if (line.endsWith(":") && line.length < 90) html.push('<h3 class="answer-title">' + escapeHtml(line.replace(/:$/, "")) + "</h3>");
+          else html.push('<p class="answer-p">' + escapeHtml(line) + "</p>");
+        });
+      });
+
+      if (!html.length) html.push('<p class="answer-p">' + escapeHtml(text) + "</p>");
+      return '<div class="answer-rich">' + html.join("") + "</div>";
+    }
+
+    function renderAnswer(text) {
+      els.answer.className = "box";
+      els.answer.innerHTML = formatAnswerHtml(text);
+    }
+
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch (error) { return []; }
+    }
+
+    function saveHistory(query) {
+      const trimmed = String(query || "").trim();
+      if (!trimmed) return;
+      const next = loadHistory().filter(item => item !== trimmed);
+      next.unshift(trimmed);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next.slice(0, MAX_HISTORY)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = loadHistory();
+      els.historyList.innerHTML = "";
+      els.historyEmpty.style.display = items.length ? "none" : "block";
+      items.forEach(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "history-chip";
+        button.textContent = item;
+        button.addEventListener("click", () => setPrompt(item));
+        els.historyList.appendChild(button);
+      });
+    }
+
+    function filteredSources() {
+      const filter = els.sourceFilter.value.trim().toLowerCase();
+      return !filter ? allSources.slice() : allSources.filter(source => String(source.file || "").toLowerCase().includes(filter));
+    }
+
+    function formatSnippet(raw, expanded) {
+      const original = String(raw || "No snippet available.");
+      const candidates = bulletCandidates(original);
+      if (candidates.length >= 4) {
+        const items = expanded ? candidates : candidates.slice(0, 6);
+        return '<ul class="snippet-list">' + items.map(item => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>";
+      }
+      return '<p class="snippet">' + escapeHtml(expanded ? original : shortenAtBoundary(original, 360)) + "</p>";
+    }
+
+    function renderSources(list) {
+      if (!list || !list.length) {
+        els.sources.className = "sources empty";
+        els.sources.innerHTML = allSources.length
+          ? '<span class="tag">Filter active</span><h3>No sources match the current filter</h3><p class="subcopy">Clear the filename filter to restore the full evidence deck.</p>'
+          : '<span class="tag">Evidence waiting</span><h3>Run a query to populate the deck</h3><p class="subcopy">Matching snippets, pages, and files will appear here after a successful query.</p>';
+        return;
+      }
+
+      els.sources.className = "sources";
+      els.sources.innerHTML = list.map((source, index) => {
+        const file = source.file || "Unknown file";
+        const raw = source.snippet || "No snippet available.";
+        const long = String(raw).replace(/\s+/g, " ").trim().length > 360 || bulletCandidates(raw).length >= 4;
+        const page = source.page ? '<span class="s-tag">Page ' + escapeHtml(source.page) + "</span>" : "";
+        const score = source.score === null || source.score === undefined ? "" : '<span class="s-tag">Score ' + Number(source.score).toFixed(3) + "</span>";
+        return '<article class="source-card"><div class="source-top"><div><h4>' + (index + 1) + ". " + escapeHtml(basename(file)) + '</h4><p class="source-path">' + escapeHtml(file) + '</p></div><div class="tags">' + page + score + '</div></div><div class="snippet-block" data-raw="' + escapeHtml(raw) + '" data-expanded="false">' + formatSnippet(raw, false) + '</div>' + (long ? '<button class="expand" type="button">Show more</button>' : "") + "</article>";
+      }).join("");
+
+      els.sources.querySelectorAll(".expand").forEach(button => button.addEventListener("click", () => {
+        const block = button.previousElementSibling;
+        const expanded = block.getAttribute("data-expanded") === "true";
+        const raw = block.getAttribute("data-raw") || "";
+        block.innerHTML = formatSnippet(raw, !expanded);
+        block.setAttribute("data-expanded", expanded ? "false" : "true");
+        button.textContent = expanded ? "Show more" : "Show less";
+      }));
+    }
+
+    async function copyText(text, button, label) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = button.textContent;
+        button.textContent = label;
+        setTimeout(() => { button.textContent = original; }, 1200);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    function updateRuntime(runtime) {
+      runtimeState = runtime;
+      els.runtimeModelChip.textContent = runtime.model_name || runtime.llm_mode || "ollama";
+      els.runtimeDocsChip.textContent = String(runtime.document_count || 0);
+      els.runtimeStartupChip.textContent = runtime.startup_action || "unknown";
+      els.connectionChip.textContent = runtime.index_error ? "Startup failed" : (runtime.index_ready ? "Ready" : "Loading");
+      els.connectionStatus.textContent = runtime.index_error ? "Startup failed" : (runtime.index_ready ? "Ready" : "Index loading");
+      els.indexReadyStatus.textContent = runtime.index_ready ? "Ready" : "Not ready";
+      els.runtimeModelStatus.textContent = runtime.model_name || runtime.llm_mode || "ollama";
+      els.dataPathStatus.textContent = truncateMiddle(runtime.data_dir || "-", 34);
+      els.ctxChip.textContent = "Ctx: " + (runtime.ollama_context_window || "-");
+      els.predictChip.textContent = "Output: " + (runtime.ollama_num_predict || "-");
+      els.timeoutChip.textContent = "Timeout: " + (runtime.ollama_timeout_sec || "-") + "s";
+      els.modelChip.textContent = "Model: " + (runtime.model_name || runtime.llm_mode || "ollama");
+
+      if (runtime.index_error) renderBanner("error", "Startup failed", runtime.index_error);
+      else if (!runtime.index_ready) renderBanner("warn", "Index still warming up", "The API is online but the index is still loading. Queries stay disabled until the runtime reports ready.");
+      else renderBanner("info", "Console ready", "The local API, saved index, and Ollama runtime are ready. Keep TopK tight for the highest chance of a direct model answer.");
+
+      updateAsk(runtime);
+    }
+
+    async function pollRuntime() {
+      try {
+        const response = await fetch("/config");
+        const config = await response.json();
+        updateRuntime(config);
+      } catch (error) {
+        els.connectionChip.textContent = "Offline";
+        els.connectionStatus.textContent = "Offline";
+        renderBanner("error", "API unreachable", "The interface cannot reach the local FastAPI server right now.");
+        els.ask.disabled = true;
+        els.ask.textContent = "API offline";
+      }
+    }
+
+    async function ask() {
+      const question = els.q.value.trim();
+      const requestedTopk = parseInt(els.topk.value || "3", 10);
+
+      if (!question) {
+        setState("error", "Question required");
+        setMetric("error", "No query sent");
+        renderEmptyAnswer("Question required", "Type a clear question before running the query.");
+        return;
+      }
+
+      lastQuery = { question: question, topk: requestedTopk };
+      els.ask.disabled = true;
+      els.ask.textContent = "Running";
+      setState("loading", "Running query");
+      setMetric("loading", "Pulling evidence");
+      els.modeChip.textContent = "Mode: running";
+      els.reasonChip.textContent = "Reason: pending";
+      els.timingChip.textContent = "Query: working";
+      els.answerModeStatus.textContent = "Running";
+      els.fallbackReasonStatus.textContent = "Pending";
+      els.queryTimeStatus.textContent = "-";
+      els.requestedTopkStatus.textContent = String(requestedTopk);
+      els.generationTopkStatus.textContent = "-";
+      els.sourceCount.textContent = "0";
+      els.lastQueryStatus.textContent = "Running";
+
+      els.answer.className = "box empty";
+      els.answer.innerHTML = '<span class="tag">Answer running</span><h3>Generating response</h3><p class="subcopy">Running retrieval and synthesis across the local index. Narrow prompts and lower TopK usually produce more direct Ollama answers.</p>';
+      els.sources.className = "sources empty";
+      els.sources.innerHTML = '<span class="tag">Evidence loading</span><h3>Collecting source snippets</h3><p class="subcopy">The evidence deck will appear here as soon as the query returns.</p>';
+      allSources = [];
+
+      try {
+        const response = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: question, topk: requestedTopk, answer_only: false, pretty: true })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "API request failed");
+
+        const answer = String(data.answer || "").trim();
+        const meta = data.meta || {};
+        const sources = Array.isArray(data.sources) ? data.sources : [];
+        const mode = friendlyMode(meta.answer_mode);
+        const reason = friendlyReason(meta.fallback_reason);
+
+        allSources = sources;
+        lastAnswer = answer;
+        saveHistory(question);
+
+        answer ? renderAnswer(answer) : renderEmptyAnswer("No answer returned", "The backend completed the request, but no answer text came back.");
+        renderSources(filteredSources());
+
+        setState("idle", "Response ready");
+        setMetric("idle", "Showing " + filteredSources().length + " sources");
+        els.modeChip.textContent = "Mode: " + mode;
+        els.reasonChip.textContent = "Reason: " + reason;
+        els.timingChip.textContent = "Query: " + ((meta.timings_ms && meta.timings_ms.query_total !== undefined) ? (meta.timings_ms.query_total + " ms") : "-");
+        els.modelChip.textContent = "Model: " + (meta.model_name || meta.llm_mode || "ollama");
+        els.answerModeStatus.textContent = mode;
+        els.fallbackReasonStatus.textContent = reason;
+        els.queryTimeStatus.textContent = (meta.timings_ms && meta.timings_ms.query_total !== undefined) ? (meta.timings_ms.query_total + " ms") : "-";
+        els.requestedTopkStatus.textContent = String(meta.topk || requestedTopk);
+        els.generationTopkStatus.textContent = String(meta.generation_topk || meta.topk || requestedTopk);
+        els.sourceCount.textContent = String(sources.length);
+        els.lastQueryStatus.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      } catch (error) {
+        setState("error", "Request failed");
+        setMetric("error", "Check backend");
+        renderEmptyAnswer("Request failed", error.message || "The interface could not complete the query.");
+        els.sources.className = "sources empty";
+        els.sources.innerHTML = '<span class="tag">Evidence unavailable</span><h3>The query did not complete</h3><p class="subcopy">Check the backend terminal, then try again once the API is healthy.</p>';
+        els.modeChip.textContent = "Mode: failed";
+        els.reasonChip.textContent = "Reason: request failed";
+        els.timingChip.textContent = "Query: failed";
+        els.answerModeStatus.textContent = "Failed";
+        els.fallbackReasonStatus.textContent = "Request failed";
+        els.queryTimeStatus.textContent = "-";
+        els.sourceCount.textContent = "0";
+        els.lastQueryStatus.textContent = "Failed";
+      } finally {
+        updateAsk(runtimeState);
+      }
+    }
+
+    document.querySelectorAll("[data-prompt]").forEach(button => button.addEventListener("click", () => {
+      setPrompt(button.getAttribute("data-prompt") || "");
+    }));
+
+    els.ask.addEventListener("click", ask);
+    els.clear.addEventListener("click", () => {
+      els.q.value = "";
+      els.q.focus();
+    });
+    els.q.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        if (!els.ask.disabled) ask();
+      }
+    });
+    els.sourceFilter.addEventListener("input", () => {
+      const visible = filteredSources();
+      renderSources(visible);
+      setMetric("idle", visible.length ? ("Showing " + visible.length + " sources") : "No matches");
+    });
+    els.clearFilter.addEventListener("click", () => {
+      els.sourceFilter.value = "";
+      const visible = filteredSources();
+      renderSources(visible);
+      setMetric("idle", visible.length ? ("Showing " + visible.length + " sources") : "Awaiting evidence");
+    });
+    els.copyAnswer.addEventListener("click", () => copyText(lastAnswer, els.copyAnswer, "Copied answer"));
+    els.copySources.addEventListener("click", () => {
+      const text = filteredSources().map((source, index) => {
+        const lines = [
+          (index + 1) + ". " + (source.file || "Unknown file"),
+          "Page: " + (source.page || "?")
+        ];
+        if (source.score !== null && source.score !== undefined) lines.push("Score: " + Number(source.score).toFixed(3));
+        lines.push(source.snippet || "No snippet available.");
+        return lines.join("\n");
+      }).join("\n\n");
+      copyText(text, els.copySources, "Copied sources");
+    });
+    els.rerun.addEventListener("click", () => {
+      if (!lastQuery) return;
+      els.q.value = lastQuery.question;
+      els.topk.value = String(lastQuery.topk);
+      if (!els.ask.disabled) ask();
+    });
+
+    renderEmptyAnswer(
+      "Ask for the answer first",
+      "Use one of the launch prompts or ask a focused question. The answer box stays close to the composer so the response is visible as soon as it arrives."
+    );
+    renderSources([]);
+    renderHistory();
+    pollRuntime();
+    window.setInterval(pollRuntime, POLL_MS);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+IMPORTANT
+
+This package is intended to be a ready-to-run portable copy.
+
+Please do not:
+- rename folders
+- move internal files
+- edit bundled documents
+- delete files from index_storage
+- modify the RITA_Portable folder
+
+If you want to experiment, duplicate the whole package folder first and work on the copy.

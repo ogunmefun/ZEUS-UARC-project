@@ -1,0 +1,23 @@
+RITA FULL PORTABLE - START HERE
+
+What you need:
+- Windows 10 or Windows 11
+- Ollama installed
+- The model `llama3.2:3b` pulled locally
+- About 25 GB free disk space recommended
+- About 16 GB RAM recommended
+- About 4 GB of free memory available for `llama3.2:3b`
+
+Fast setup:
+1. Extract the full zip completely.
+2. Open a terminal and run:
+   ollama pull llama3.2:3b
+3. Double-click:
+   RUN_PORTABLE.bat
+4. Wait for startup.
+5. Open:
+   http://127.0.0.1:8000
+6. Keep TopK between 1 and 2 if you want the best chance of a direct Ollama answer.
+
+This full package already contains the source documents and the saved index.
+Please do not edit or move files inside this package folder.
