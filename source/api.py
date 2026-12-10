@@ -354,6 +354,9 @@ def _synthesize_answer_from_sources(question: str, sources: List["SourceItem"]) 
             lines.extend(["", "Action-related excerpts:"])
             for idx, sentence in enumerate(action_lines, start=1):
                 lines.append(f"{idx}. {sentence}")
+        if not cause_lines and not action_lines:
+            lines.append("Other retrieved excerpts:")
+            lines.extend(f"{idx}. {snippet}" for idx, snippet in enumerate(cleaned_snippets[:3], start=1))
         lines.extend(["", "Question analyzed:", question])
         return "\n".join(lines)
 
