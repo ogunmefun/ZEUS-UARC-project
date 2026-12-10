@@ -2,6 +2,7 @@
 # FastAPI wrapper around indexer_with_llama_v3.py
 
 import os
+import math
 import re
 import sys
 import time
@@ -436,8 +437,8 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
             retriever = index.as_retriever(similarity_top_k=topk)
             retrieved_nodes = list(retriever.retrieve(question) or [])
             source_nodes.extend(retrieved_nodes)
-        except Exception:
-            pass
+        except Exception as exc:
+            raise RuntimeError("Evidence retrieval unavailable") from exc
 
     seen_keys = set()
     for sn in source_nodes:
@@ -445,8 +446,14 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
         node = getattr(sn, "node", None)
         node_meta: Dict[str, Any] = getattr(node, "metadata", {}) or {}
         merged_meta = {**node_meta, **meta}
-        score = getattr(sn, "score", None)
-        if SIMILARITY_CUTOFF > 0 and (score is None or not float(score) >= SIMILARITY_CUTOFF):
+        raw_score = getattr(sn, "score", None)
+        try:
+            score = float(raw_score) if raw_score is not None else None
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if score is not None and not math.isfinite(score):
+            continue
+        if SIMILARITY_CUTOFF > 0 and (score is None or score < SIMILARITY_CUTOFF):
             continue
 
         text_attr = ""
@@ -462,9 +469,8 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
             or merged_meta.get("file_name")
             or merged_meta.get("source"),
             page=str(
-                merged_meta.get("page_label")
-                or merged_meta.get("page")
-                or ""
+                merged_meta.get("page_label") if merged_meta.get("page_label") is not None
+                else merged_meta.get("page") if merged_meta.get("page") is not None else ""
             ).strip() or None,
             snippet=_trim_to_boundary(text_attr, 700) or None,
             score=float(score) if score is not None else None,
@@ -493,12 +499,12 @@ def _finalize_answer_text(index: Any, response_obj: Any, question: str, topk: in
     if not sources:
         return "Insufficient evidence: no qualifying generation sources were retrieved for this question.", "insufficient_evidence"
     answer_text = _trim_incomplete_tail(str(response_obj).strip())
-    if _is_unusable_answer(answer_text) or _looks_like_raw_snippet_dump(answer_text):
+    if _is_unusable_answer(answer_text):
         return _synthesize_answer_from_sources(question, sources), "evidence_synthesis_fallback"
     return answer_text, "llm_answer"
 
 
-def _retrieve_only_answer(index: Any, question: str, topk: int, reason: str, elapsed_ms: Optional[int] = None) -> QueryResponse:
+def _retrieve_only_answer(index: Any, question: str, topk: int, reason: str, elapsed_ms: Optional[int] = None, answer_only: bool = False) -> QueryResponse:
     sources = _extract_source_items(None, index, question, topk)
     answer_text = _synthesize_answer_from_sources(question, sources)
     meta = {
@@ -513,7 +519,7 @@ def _retrieve_only_answer(index: Any, question: str, topk: int, reason: str, ela
         "fallback_reason": reason,
         "timings_ms": {"query_total": elapsed_ms} if elapsed_ms is not None else {},
     }
-    return QueryResponse(answer=answer_text, sources=sources, meta=meta)
+    return QueryResponse(answer=answer_text, sources=[] if answer_only else sources, meta=meta)
 
 
 def _is_retryable_ollama_error(message: str) -> bool:
@@ -602,10 +608,10 @@ def query(req: QueryRequest):
                     resp = qe.query(query_text)
                 except Exception as retry_error:
                     elapsed_ms = int((time.perf_counter() - request_started) * 1000)
-                    return _retrieve_only_answer(index, question, req.topk, str(retry_error), elapsed_ms=elapsed_ms)
+                    return _retrieve_only_answer(index, question, req.topk, str(retry_error), elapsed_ms=elapsed_ms, answer_only=req.answer_only)
             else:
                 elapsed_ms = int((time.perf_counter() - request_started) * 1000)
-                return _retrieve_only_answer(index, question, req.topk, retry_reason, elapsed_ms=elapsed_ms)
+                return _retrieve_only_answer(index, question, req.topk, retry_reason, elapsed_ms=elapsed_ms, answer_only=req.answer_only)
         llm_elapsed_ms = int((time.perf_counter() - retrieval_started) * 1000)
 
         sources = _extract_source_items(resp, index, question, req.topk)
