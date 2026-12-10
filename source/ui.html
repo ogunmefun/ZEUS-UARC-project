@@ -198,7 +198,7 @@
           <p class="subcopy" style="margin-bottom:14px;">Settings and tactics that keep functionality first.</p>
           <ul class="notes">
             <li>For the best chance of a direct model answer, keep <code>TopK</code> between 1 and 2 unless you truly need a wider evidence sweep.</li>
-            <li>The system caps the generation retrieval width separately from the evidence deck so the model stays leaner while the UI still shows the requested sources.</li>
+            <li>Generation may use fewer passages than requested; the deck displays the qualifying passages returned with the answer. Evidence-only rescue is labeled separately.</li>
             <li>If Ollama runs out of free memory, the app keeps working by returning a structured retrieval rescue instead of a dead-end error.</li>
           </ul>
           <div class="meta-row" style="margin-top:14px;">
@@ -268,8 +268,9 @@
     const friendlyMode = mode => ({
       llm_answer: "LLM answer",
       snippet_fallback: "Snippet fallback",
-      evidence_synthesis_fallback: "Evidence synthesis",
-      retrieval_rescue_fallback: "Retrieval rescue"
+      evidence_synthesis_fallback: "Evidence only — unusable model answer",
+      retrieval_rescue_fallback: "Evidence only — model unavailable",
+      insufficient_evidence: "Insufficient evidence"
     }[mode] || mode || "Unknown");
 
     function friendlyReason(reason) {
@@ -488,7 +489,7 @@
 
       if (runtime.index_error) renderBanner("error", "Startup failed", runtime.index_error);
       else if (!runtime.index_ready) renderBanner("warn", "Index still warming up", "The API is online but the index is still loading. Queries stay disabled until the runtime reports ready.");
-      else renderBanner("info", "Console ready", "The local API, saved index, and Ollama runtime are ready. Keep TopK tight for the highest chance of a direct model answer.");
+      else renderBanner("info", "Console ready", "The local API and index are ready. Model availability is confirmed only by a successful query.");
 
       updateAsk(runtime);
     }
@@ -547,7 +548,11 @@
           body: JSON.stringify({ question: question, topk: requestedTopk, answer_only: false, pretty: true })
         });
         const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || "API request failed");
+        if (!response.ok) {
+          const detail = data.detail;
+          const message = Array.isArray(detail) ? detail.map(item => String(item.msg || "Invalid input")).join("; ") : (typeof detail === "string" ? detail : "API request failed");
+          throw new Error(message);
+        }
 
         const answer = String(data.answer || "").trim();
         const meta = data.meta || {};
@@ -562,7 +567,7 @@
         answer ? renderAnswer(answer) : renderEmptyAnswer("No answer returned", "The backend completed the request, but no answer text came back.");
         renderSources(filteredSources());
 
-        setState("idle", "Response ready");
+        setState("idle", meta.answer_mode === "insufficient_evidence" ? "Insufficient evidence" : "Response ready");
         setMetric("idle", "Showing " + filteredSources().length + " sources");
         els.modeChip.textContent = "Mode: " + mode;
         els.reasonChip.textContent = "Reason: " + reason;
