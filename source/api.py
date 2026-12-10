@@ -11,7 +11,7 @@ from typing import List, Dict, Any, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # ---- Safe import for LlamaIndex Response (version compatible) ----
 try:
@@ -42,7 +42,6 @@ from indexer_with_llama_v3 import (
     _build_index,
     _load_index,
     _qe_from_index,
-    _fallback_snippet_answer,
     _scan_files,
 )
 
@@ -148,8 +147,8 @@ def startup_event():
 # ------------------ Pydantic models ------------------
 
 class QueryRequest(BaseModel):
-    question: str
-    topk: int = 3
+    question: str = Field(min_length=1, max_length=4000)
+    topk: int = Field(default=3, ge=1, le=12)
     answer_only: bool = False  # if True, only return the answer text
     pretty: bool = True        # kept for future use; currently unused
 
@@ -341,26 +340,26 @@ def _synthesize_answer_from_sources(question: str, sources: List["SourceItem"]) 
             cleaned_snippets.append(_clean_brief_sentence(snippet) or snippet)
 
     if not cleaned_snippets:
-        return "I found relevant documents, but not enough clean snippet text to synthesize a response."
+        return "Insufficient evidence: no qualifying source text was retrieved for this question."
 
     if any(token in lower_question for token in ["top", "cause", "causes", "accident", "accidents"]):
         cause_lines = _extract_ranked_sentences(sources, cause_patterns, limit=5)
         action_lines = _extract_ranked_sentences(sources, action_patterns, limit=3)
-        lines = ["Direct answer:", "The retrieved evidence points to recurring operational, human-factor, and maintenance-related contributors rather than a single universal cause.", ""]
+        lines = ["Evidence-only fallback:", "The language model did not provide a usable answer. The excerpts below are retrieved matches, not a verified ranking of accident causes across the corpus.", ""]
         if cause_lines:
-            lines.append("Ranked findings:")
+            lines.append("Cause-related excerpts:")
             for idx, sentence in enumerate(cause_lines, start=1):
                 lines.append(f"{idx}. {sentence}")
         if action_lines:
-            lines.extend(["", "Recommended actions:"])
+            lines.extend(["", "Action-related excerpts:"])
             for idx, sentence in enumerate(action_lines, start=1):
                 lines.append(f"{idx}. {sentence}")
         lines.extend(["", "Question analyzed:", question])
         return "\n".join(lines)
 
     lines = [
-        "Direct answer:",
-        "The top retrieved documents contain enough evidence to form a focused briefing, summarized below.",
+        "Evidence-only fallback:",
+        "The language model did not provide a usable answer. These retrieved excerpts may help; they are not a verified answer.",
         "",
         "Evidence highlights:"
     ]
@@ -425,10 +424,11 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
     source_items: List[SourceItem] = []
     source_nodes = []
 
-    if LIResponse is not None and isinstance(resp, LIResponse):
+    if resp is not None:
+        # Only cite nodes supplied to generation, never unrelated supplemental hits.
         source_nodes = list(getattr(resp, "source_nodes", None) or [])
 
-    if len(source_nodes) < topk:
+    if resp is None:
         try:
             retriever = index.as_retriever(similarity_top_k=topk)
             retrieved_nodes = list(retriever.retrieve(question) or [])
@@ -443,6 +443,8 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
         node_meta: Dict[str, Any] = getattr(node, "metadata", {}) or {}
         merged_meta = {**node_meta, **meta}
         score = getattr(sn, "score", None)
+        if SIMILARITY_CUTOFF > 0 and (score is None or not float(score) >= SIMILARITY_CUTOFF):
+            continue
 
         text_attr = ""
         if hasattr(sn, "get_text") and callable(sn.get_text):
@@ -465,6 +467,8 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
             score=float(score) if score is not None else None,
         )
 
+        if not item.snippet:
+            continue
         dedupe_key = (
             item.file or "",
             item.page or "",
@@ -483,24 +487,19 @@ def _extract_source_items(resp: Any, index: Any, question: str, topk: int) -> Li
 
 
 def _finalize_answer_text(index: Any, response_obj: Any, question: str, topk: int, sources: List[SourceItem]) -> tuple[str, str]:
-    answer_text = str(response_obj).strip()
-    answer_mode = "llm_answer"
-    if _is_unusable_answer(answer_text):
-        fallback_text = _fallback_snippet_answer(index, question, topk).strip()
-        if (_is_unusable_answer(fallback_text) or _looks_like_raw_snippet_dump(fallback_text)) and sources:
-            answer_text = _synthesize_answer_from_sources(question, sources)
-            answer_mode = "evidence_synthesis_fallback"
-        else:
-            answer_text = fallback_text
-            answer_mode = "snippet_fallback"
-    return _trim_incomplete_tail(answer_text), answer_mode
+    if not sources:
+        return "Insufficient evidence: no qualifying generation sources were retrieved for this question.", "insufficient_evidence"
+    answer_text = _trim_incomplete_tail(str(response_obj).strip())
+    if _is_unusable_answer(answer_text) or _looks_like_raw_snippet_dump(answer_text):
+        return _synthesize_answer_from_sources(question, sources), "evidence_synthesis_fallback"
+    return answer_text, "llm_answer"
 
 
 def _retrieve_only_answer(index: Any, question: str, topk: int, reason: str, elapsed_ms: Optional[int] = None) -> QueryResponse:
     sources = _extract_source_items(None, index, question, topk)
     answer_text = _synthesize_answer_from_sources(question, sources)
     meta = {
-        "answer_mode": "retrieval_rescue_fallback",
+        "answer_mode": "retrieval_rescue_fallback" if sources else "insufficient_evidence",
         "llm_mode": LLM_CHOICE_DEFAULT,
         "model_name": _current_model_name(),
         "query_response_mode": QUERY_RESPONSE_MODE,
