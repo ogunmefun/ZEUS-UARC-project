@@ -12,6 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
+from llama_index.core.schema import QueryBundle
 
 # ---- Safe import for LlamaIndex Response (version compatible) ----
 try:
@@ -589,7 +590,7 @@ def query(req: QueryRequest):
         qe = _qe_from_index(index, topk=generation_topk)
         retry_reason = None
         try:
-            resp = qe.query(query_text)
+            resp = qe.query(QueryBundle(query_str=query_text, custom_embedding_strs=[question]))
         except Exception as llm_error:
             retry_reason = str(llm_error)
             if _is_retryable_ollama_error(retry_reason) and generation_topk > 1:
@@ -597,7 +598,7 @@ def query(req: QueryRequest):
                 qe = _qe_from_index(index, topk=generation_topk)
                 query_text = _build_query_prompt(question, compact_retry=True)
                 try:
-                    resp = qe.query(query_text)
+                    resp = qe.query(QueryBundle(query_str=query_text, custom_embedding_strs=[question]))
                 except Exception as retry_error:
                     elapsed_ms = int((time.perf_counter() - request_started) * 1000)
                     return _retrieve_only_answer(index, question, req.topk, str(retry_error), elapsed_ms=elapsed_ms)
