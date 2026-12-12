@@ -1,70 +1,99 @@
-# RITA — Aviation Research Intelligence
+# RITA
+### Aviation research intelligence
 
-**Evidence-centered aviation research, built for the people who investigate flight safety.**
+**From fragmented accident reports to traceable research evidence.**
 
-RITA is a local research application for searching, comparing and examining aviation accident and incident reports. It brings original NTSB documents, structured evidence, geographic exploration and persistent research workspaces into a conventional website designed for nontechnical aviation personnel.
+RITA is an evidence-centered aviation safety research platform developed for an academic research project with a nontechnical aviation audience in mind. It combines information retrieval, hierarchical document indexing and investigative analysis in a locally hosted web application.
 
-**December 2026 | Integrated research prototype | Final presentation candidate**
+**Ademide Ogunmefun · Computer Science · Project lead · December 2026**
 
-> Development and integration are reported complete. Final presenter acceptance, physical offline testing and rehearsal remain pending. This is an academic research prototype, not an accredited Air Force operational system.
-
-## Research at a glance
-
-| Corpus and evaluation | Result |
-|---|---:|
-| Original public NTSB PDFs | 1,699 |
-| Reports represented in LlamaIndex hierarchy | 1,699 |
-| Report passages linked into the hierarchy | 7,849 / 7,933 |
-| Reports mapped from printed coordinates | 1,540 / 1,699 |
-| Original research innovations integrated | 15 |
-| Approved website refinements integrated | 22 |
-
-## What RITA does
-
-- **Find reports:** keyword and meaning-based search, with optional hierarchical evidence exploration and direct links to original PDF pages.
-- **Explore findings:** side-by-side report comparisons, incident maps, related reports, source-supported event timelines and documented discrepancy flags.
-- **My research:** save evidence, verify quotations against original pages, organize workspaces, record opt-in search history and export reviewed research as HTML, CSV or printable PDF.
-- **Help:** straightforward navigation, optional advanced controls, system status and accessible reading preferences.
-
-All results remain linked to their source. RITA separates researcher observations, preliminary findings, official report text, file integrity and quotation verification.
-
-## Research results
-
-The original research objective evolved into building and evaluating a persistent LlamaIndex hierarchy for the report collection. LangChain and generated summaries were removed from the current scope.
-
-| Retrieval method | First correct report (25 labelled queries) | Within top five | MRR@5 |
-|---|---:|---:|---:|
-| Semantic | 13/25 | 21/25 | 0.648 |
-| Hybrid | 23/25 | 25/25 | 0.960 |
-| Hierarchical | 23/25 | 25/25 | 0.960 |
-
-Hierarchy exposed an additional directly cited evidence page for 15 of 25 target reports compared with hybrid's top five, without improving report ranking in this small evaluation.
-
-[Research benchmark](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7653738018) · [Final integration report](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661876391)
-
-## Final candidate
-
-The tested local build is `candidates/unified-iii`. Launch `Run RITA Research.bat` from that directory. The browser opens the loopback website when ready. The candidate uses the shared local runtime, PDF library and indexes; the 37 MB candidate is **not a standalone distribution**.
-
-Reported integrated checks: 6/6 usability journeys, 22/22 refinements, 192/192 layout checks, 68/68 report tests, 27/27 report HTTP tests, all 1,699 original PDF hashes and six original index hashes preserved. Warm search medians were 161–179 ms on 12 locked queries per mode; startup was 22.4 seconds with about 834 MiB private memory. These are team-reported local measurements, not independent certification.
-
-**Repository scope:** this repository is a private source-backup and project documentation record. The original source in `source/` is historical. The latest integrated executable candidate is on the project laptop, not a downloadable release from this repository.
-
-## Presentation and documentation
-
-| Document | Purpose |
-|---|---|
-| [Final presentation overview](docs/PRESENTATION.md) | Current results, demonstration order and readiness checklist |
-| [Research findings and limitations](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/03-objectives-achievements-findings-limitations.md) | Detailed research history (pre-final-integration snapshot) |
-| [Plain-language explanations](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/02-plain-language-explainers.md) | Search and hierarchy |
-| [Presentation Q&A](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/04-questions-and-answers.md) | Anticipated audience questions |
-| [Development and recovery archive](docs/archive/original-backup-readme.md) | Original backup instructions and supplemental index archive |
-| [Innovation history](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/development/2026-12-12-innovation-ledger.md) | Historical contributor record (through Integration II) |
-
-## Limitations and responsible use
-
-The 25 labelled retrieval cases were evaluated by the project team; results are not a general accuracy rate. Nearest-match search can return unrelated evidence; similarity is not confidence. The hierarchy is page-granular, 84 report passages remain outside it, and 159 reports lack usable or consistent printed map coordinates. Counts are not accident rates. Generated answers are not validated and are excluded from the demonstration. Local research databases are plaintext within the Windows-account trust boundary. No military data evaluation, security accreditation or independent human usability study is claimed.
+[Architecture](docs/ARCHITECTURE.md) · [Research evaluation](docs/EVALUATION.md) · [Engineering case study](docs/CASE-STUDY.md) · [Demonstration](docs/PRESENTATION.md)
 
 ---
 
-Original recovery assets, immutable source snapshots and historical development records remain available for reproducibility. See [presentation readiness](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/1) for the remaining owner checks.
+![RITA homepage, captured during the usability milestone](docs/media/rita-home.png)
+*Actual application capture from the usability milestone. The final integrated candidate retains this workflow and adds the subsequent refinements.*
+
+| Research corpus | Retrieval benchmark | Final candidate |
+| :--- | :--- | :--- |
+| **1,699** original NTSB reports | **92%** first-place report retrieval (23/25 labelled queries) | **161 ms** median warm hybrid retrieval |
+| **7,849** linked evidence passages | **+40 percentage points** over semantic baseline (13/25 → 23/25) | **~834 MiB** private process memory at readiness |
+
+Measurements are from the project team's documented local tests, not independent certification. Retrieval scores measure report ranking, not generated-answer accuracy.
+
+## The problem
+
+Aviation investigation reports contain valuable safety findings, but the information is spread across long documents, inconsistent metadata and different report formats. Finding the right report is only the first step: a researcher must also locate the actual supporting passage, understand its context and retain the source for later review.
+
+RITA addresses that workflow as a whole rather than treating it as a generic document chatbot.
+
+## The solution
+
+| Capability | Implementation |
+| --- | --- |
+| **Find evidence** | Semantic retrieval, SQLite FTS5/BM25 keyword search, reciprocal rank fusion and a persistent LlamaIndex parent–child graph. |
+| **Investigate** | Source-linked comparisons, incident geography, related reports, documented timelines and discrepancy review. |
+| **Verify** | Page-level source attribution, quotation matching with explicit uncertainty, SHA-256 file-integrity checks. |
+| **Preserve** | Local workspaces, versioned evidence notes, opt-in research history and reviewed HTML/CSV/print exports. |
+
+![RITA search results and supporting source viewer](docs/media/rita-results.png)
+*Source-first search interface at the usability milestone.*
+
+## System design
+
+```mermaid
+flowchart LR
+  Q[Research question] --> H[Hybrid retrieval]
+  K[FTS5 / BM25] --> H
+  V[Local embeddings] --> H
+  H --> G[Optional LlamaIndex hierarchy]
+  H --> E[Page-linked evidence]
+  G --> E
+  E --> P[Original NTSB PDF]
+  E --> N[Research workspace]
+  N --> R[Reviewed report export]
+```
+
+**Stack:** Python · LlamaIndex · Sentence Transformers / MiniLM · SQLite / FTS5 · PyMuPDF · JavaScript · HTML/CSS · SVG · SHA-256.
+
+[Explore the architecture and data contracts →](docs/ARCHITECTURE.md)
+
+## Experimental results
+
+| Method | Correct report first | Correct report in top five | MRR@5 |
+| --- | ---: | ---: | ---: |
+| Semantic baseline | 13/25 (52%) | 21/25 (84%) | 0.648 |
+| **Hybrid** | **23/25 (92%)** | **25/25 (100%)** | **0.960** |
+| Hierarchical | 23/25 (92%) | 25/25 (100%) | 0.960 |
+
+The hierarchy yielded additional directly cited pages for **15 of 25** target reports. Its value was evidence exploration rather than a further ranking improvement. This distinction informed the decision to make hybrid search the default and hierarchy optional.
+
+[Evaluation methodology, limitations and measured trade-offs →](docs/EVALUATION.md)
+
+## Engineering decisions
+
+- **Evidence over generation:** the initial local language-model approach did not meet source-grounded acceptance criteria. The release candidate uses retrieval and explicit source inspection rather than presenting unsupported synthesized answers.
+- **Resource-conscious design:** reused existing embeddings, introduced compact derived indexes, and isolated mutable research from original report files.
+- **Reliability by construction:** staged integrations, checksum-based preservation, guarded loopback endpoints, regression comparisons and recoverable snapshots.
+- **Design for the audience:** reorganized technical features into five familiar research sections without removing the underlying capabilities.
+
+[Read the engineering case study →](docs/CASE-STUDY.md)
+
+## Project status
+
+**Feature-complete integrated academic prototype.** The final local candidate passed reported integrated usability, layout, export and security smoke tests. Presenter-led offline rehearsal and acceptance remain pending. RITA is not an accredited military system and has been evaluated on public NTSB records only.
+
+The local demonstration starts with `Documents\RITA\RITA Final.bat` on the configured Windows workstation. This repository currently contains historical source and project documentation; the latest integrated executable is maintained locally, not published here as a reproducible distribution.
+
+## Documentation
+
+| Resource | Description |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Retrieval pipeline, persistence and trust boundaries |
+| [Evaluation](docs/EVALUATION.md) | Benchmark, resource usage, limitations |
+| [Case study](docs/CASE-STUDY.md) | Technical problem-solving and project leadership |
+| [Presentation](docs/PRESENTATION.md) | Live demonstration and readiness |
+| [Historical backup](docs/archive/original-backup-readme.md) | Recovery and source history |
+
+### Authorship
+Project direction, research scope, user requirements and acceptance decisions: **Ademide Ogunmefun**. Development used AI-assisted architecture and implementation workflows; contributor attribution, test reports and decisions are retained in the [development record](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues?q=is%3Aissue+is%3Aclosed). Results should be understood as project-team measurements. No claim of independent authorship of every code change is made.
