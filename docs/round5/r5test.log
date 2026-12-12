@@ -1,0 +1,60 @@
+FAIL [before] no horizontal overflow, 14 routes x 6 viewports · nexus@640x400:7px
+PASS [before] exactly one view visible per route · 84/84
+PASS [before] no JavaScript errors
+PASS [before] network to 127.0.0.1 only
+PASS [after] no horizontal overflow, 14 routes x 6 viewports · 0 px
+PASS [after] exactly one view visible per route · 84/84
+PASS [after] no JavaScript errors
+PASS [after] network to 127.0.0.1 only
+PASS 4 statistics: screen-reader values equal computed data · 1,699, 824, 868, 1,540
+PASS 4 statistics: visible values settle on the real numbers · 1,699, 824, 868, 1,540
+PASS 1 radar: animates <= 5 s total then rests · 2.2s x 2
+PASS 1 radar: decorative, never intercepts input
+PASS 6 nav indicator on #/: one current link with gold bar · Home
+PASS focus still moves to page heading on #/
+PASS 6 nav indicator on #/search: one current link with gold bar · Find reports
+PASS 14 breadcrumbs on #/search · Home > Find reports
+PASS focus still moves to page heading on #/search
+PASS 6 nav indicator on #/explore: one current link with gold bar · Explore findings
+PASS 14 breadcrumbs on #/explore · Home > Explore findings
+PASS focus still moves to page heading on #/explore
+PASS 6 nav indicator on #/mine: one current link with gold bar · My research
+PASS 14 breadcrumbs on #/mine · Home > My research
+PASS focus still moves to page heading on #/mine
+PASS 6 nav indicator on #/help: one current link with gold bar · Help
+PASS 14 breadcrumbs on #/help · Home > Help and examples
+PASS focus still moves to page heading on #/help
+PASS 6 nav indicator on #/observatory: one current link with gold bar · Explore findings
+PASS 14 breadcrumbs on #/observatory · Home > Explore findings > Compare reports
+PASS focus still moves to page heading on #/observatory
+PASS 6 nav indicator on #/report: one current link with gold bar · My research
+PASS 14 breadcrumbs on #/report · Home > My research > Export a report
+PASS focus still moves to page heading on #/report
+PASS 6 nav indicator on #/method: one current link with gold bar · Help
+PASS 14 breadcrumbs on #/method · Home > Help > How RITA works, and what is validated
+PASS focus still moves to page heading on #/method
+PASS 14 breadcrumbs include the report on a deep link · Home > Explore findings > Event map > CEN19FA323
+PASS 7 hover: no element moves or resizes
+PASS 7 keyboard focus is visible · solid 3px
+PASS 11 "/" opens All tools by default
+PASS 11 "/" types normally in a field · a/b
+PASS 11 switch off: "/" ignored, Ctrl+K still works
+PASS 22 compact preference persists after reload
+PASS 22 compact keeps targets >= 24x24
+PASS 12 back-to-top hidden at top, shown after 2 screens · page 14.0 screens
+PASS 12 back-to-top returns to top and focuses the heading · {"y":0,"f":"H1"}
+PASS 12 back-to-top hidden while a dialog is open
+PASS 16/18 preliminary report shows "findings may change" · Preliminary · findings may change
+PASS 5 aircraft illustration reused from CL07 with honest alt text · assets/aircraft/airplane.svg
+PASS 16/18 original PDF link and Round 4.5 tools kept
+PASS Present (in Help) still opens the classic presentation · #/evidence
+PASS 19 favicon served locally, <= 2 KB · 520 bytes
+PASS 21 edition line present, no release claim · RITA Research · Round 5 review candidate · built on Round 4.5 · Dec 12, 2026
+PASS no JavaScript errors in functional checks
+PASS reduced motion: no radar, view fade or count-up · {"radar":"none","view":"none","n":"1,699,824,868,1,540"}
+PASS 9 menu at 390px: collapsed, opens, closes after navigation and on Escape
+PASS 9 full navigation kept at 640x400
+PASS 9 full navigation kept at 683x467
+PASS forced colours: active link still marked (underline) · underline
+
+57 passed, 1 failed
