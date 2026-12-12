@@ -16,7 +16,7 @@ RITA helps aviation personnel search and inspect public NTSB report evidence wit
 Rehearse all actions on the chosen build. Do not promise a particular result until reproduced. Keep the demo focused on evidence, not every feature.
 
 ## Build and readiness
-- Preferred candidate for rehearsal: `Documents\\RITA\\candidates\\unified-iii\\Run RITA Research.bat` (loopback port 8776), conditional on owner acceptance.
+- Preferred candidate for rehearsal: `Documents\RITA\RITA Final.bat` (root wrapper for Unified III, loopback port 8776), conditional on owner acceptance. Post-cleanup automated launches and fallback checks passed; first final startup was 68.9 s and second 24.5 s. Allow ample startup time.
 - Protected fallback: corrected original `site` and `Run Evidence Demo.bat`, using the known two-case evidence-only demonstration. Preserve both.
 - Close only unneeded RITA instances normally. Do not terminate unrelated processes.
 - Keep all user research, shared runtime, models, PDF library, original indexes and recovery manifests intact.
@@ -39,4 +39,4 @@ Rehearse all actions on the chosen build. Do not promise a particular result unt
 - [PDF attribution correction](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7661565816)
 - [Detailed rehearsal and contingency plan (earlier candidate snapshot)](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/05-offline-fallback-plan.md)
 
-Do not present generated summaries as verified answers, infer causation from shared report attributes, claim accident rates from corpus counts or describe this academic prototype as an approved Air Force system. All measurements above are reported by the engineering team. Physical rehearsal remains pending.
+Do not present generated summaries as verified answers, infer causation from shared report attributes, claim accident rates from corpus counts or describe this academic prototype as an approved Air Force system. All measurements above are reported by the engineering team. Physical rehearsal remains pending. See the [post-cleanup verification](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/1#issuecomment-7662306046).
