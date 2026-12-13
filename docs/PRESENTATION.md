@@ -17,19 +17,23 @@ Rehearse all actions on the chosen build. Do not promise a particular result unt
 
 ## Build and readiness
 - Preferred candidate for rehearsal: `Documents\RITA\RITA Final.bat` (root wrapper for Unified III, loopback port 8776), conditional on owner acceptance. Post-cleanup automated launches and fallback checks passed; first final startup was 68.9 s and second 24.5 s. Allow ample startup time.
-- Protected fallback: corrected original `site` and `Run Evidence Demo.bat`, using the known two-case evidence-only demonstration. Preserve both.
+- Immediate fallback: accepted Round 4.5 at `candidates\round45-codex` (18774), retained and post-cleanup tested.
+- Protected fallback: corrected original `site`, `Open RITA Workspace.bat` and `Run Evidence Demo.bat`, using the known two-case evidence-only demonstration. Both remain independently available.
+- Local presentation materials: `Presentation\START HERE.txt`.
 - Close only unneeded RITA instances normally. Do not terminate unrelated processes.
 - Keep all user research, shared runtime, models, PDF library, original indexes and recovery manifests intact.
 - All 15 innovations and 22 approved refinements are reported integrated; the current build has not been published as a standalone executable.
 
 ## Presenter checklist
 - [ ] Open the final candidate using Windows Explorer after a clean restart.
-- [ ] Check the 82-file candidate manifest and original source/index preservation.
+- [x] Automated post-cleanup verification of all 82 final candidate manifest entries, 1,699 PDFs and six original index files.
+- [ ] Presenter confirms the launch and selected build.
 - [ ] Rehearse the six research journeys and the exact demo script.
 - [ ] Run physically offline with Wi-Fi disconnected; then reconnect for screen sharing.
 - [ ] Test actual screen share/readability and print/export.
 - [ ] Save a labelled demo recording and still images, and verify playback offline.
-- [ ] Verify the protected fallback starts and works.
+- [x] Automated post-cleanup launch and evidence-only fallback checks.
+- [ ] Presenter rehearses the fallback independently.
 - [ ] Select the final presentation build and freeze changes before the presentation.
 
 ## Supporting evidence

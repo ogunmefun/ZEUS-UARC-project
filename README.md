@@ -93,7 +93,9 @@ The local demonstration starts with `Documents\RITA\RITA Final.bat` on the confi
 | [Evaluation](docs/EVALUATION.md) | Benchmark, resource usage, limitations |
 | [Case study](docs/CASE-STUDY.md) | Technical problem-solving and project leadership |
 | [Presentation](docs/PRESENTATION.md) | Live demonstration and readiness |
+| [Release record](docs/RELEASE.md) | Current application, validation and distribution status |
+| [Development history](docs/development/README.md) | Research milestones and attribution |
 | [Historical backup](docs/archive/original-backup-readme.md) | Recovery and source history |
 
-### Authorship
-Project direction, research scope, user requirements and acceptance decisions: **Ademide Ogunmefun**. Development used AI-assisted architecture and implementation workflows; contributor attribution, test reports and decisions are retained in the [development record](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues?q=is%3Aissue+is%3Aclosed). Results should be understood as project-team measurements. No claim of independent authorship of every code change is made.
+### Project leadership and attribution
+**Ademide Ogunmefun** led the research scope, product requirements, design decisions, and milestone acceptance. Implementation and architecture were AI-assisted; full attribution and experimental records are preserved in the [development history](docs/development/README.md).

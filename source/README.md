@@ -1,3 +1,11 @@
+# Historical source snapshot
+
+> **Archive, not the current RITA application.** The files in this directory represent the original document-questioning system retained for recovery and research comparison. The final integrated application uses a different local server, three retrieval modes, LlamaIndex parent–child relationships, a research notebook and a redesigned browser interface. For the current architecture and launch procedure, see the [project overview](../README.md), [architecture](../docs/ARCHITECTURE.md) and [release record](../docs/RELEASE.md). Do not use the instructions below to start the final presentation candidate.
+
+The original manual is preserved below without changes to its technical instructions.
+
+---
+
 # RITA Project
 
 This project is a local document-questioning system built from three main parts:

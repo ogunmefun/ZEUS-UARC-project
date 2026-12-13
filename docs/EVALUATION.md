@@ -47,7 +47,7 @@ The FTS5 store adds approximately 7.45 MB and the persisted hierarchy 25.25 MB. 
 
 ## Limitations and next experiments
 
-The labelled questions were selected and judged by the project team. There is no independent adjudication or broad generalization claim. The graph is page-granular, some headings are unknown, and 84 passages remain flat-only. Geographic estimates and missing data are explicitly labelled. Unrelated results, model-generated answer reliability, representative human usability, multi-user security and physical offline rehearsal remain outside the validated scope. Corpus counts are not accident rates.
+The labelled questions were selected and judged by the project team. The 25-case result is not a held-out-only estimate. The final 12-query-per-mode timing run is distinct from the earlier 37-query experimental benchmark. There is no independent adjudication or broad generalization claim. The graph is page-granular, some headings are unknown, and 84 passages remain flat-only. Geographic estimates and missing data are explicitly labelled. Unrelated results, model-generated answer reliability, representative human usability, multi-user security and physical offline rehearsal remain outside the validated scope. Corpus counts are not accident rates. Of the 1,540 mapped reports, 1,004 coordinates are marked estimated by the NTSB. The application excludes 159 reports from the map and provides reasons. A discrepancy is a review prompt, not a determination of which statement is true.
 
 Next research priorities: a larger independently adjudicated benchmark, controlled comparison of graph traversal under identical deduplication, and calibrated answerability detection.
 
