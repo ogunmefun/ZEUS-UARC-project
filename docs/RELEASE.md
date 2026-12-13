@@ -1,8 +1,10 @@
-# RITA | USAF UARC research prototype — December 2026
+# ZEUS | USAF UARC research prototype — December 2026
 
 **Status:** Feature-complete final candidate, locally tested. Presenter acceptance and rehearsal are pending. Developed through UARC for a United States Air Force research audience, this is a research prototype, not a public or independently installable release.
 
 ## Local launch
+
+The project is now named ZEUS. The verified local build still uses its historical folder and launcher names; those exact paths below are intentional until the local rebrand is tested.
 
 On the configured project Windows workstation:
 

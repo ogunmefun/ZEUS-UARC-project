@@ -1,4 +1,4 @@
-# System architecture | USAF UARC research
+# ZEUS | System architecture — USAF UARC research
 
 [Project overview](../README.md) · [Evaluation](EVALUATION.md)
 

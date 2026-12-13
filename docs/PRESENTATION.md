@@ -1,9 +1,9 @@
-# RITA | United States Air Force research presentation
+# ZEUS | United States Air Force research presentation
 
 December 14, 2026, 3 PM ET — UARC research demonstration for the United States Air Force (USAF).
 
 ## Purpose
-RITA helps Air Force aviation and safety research personnel search and inspect public NTSB report evidence without needing to understand retrieval algorithms. The central research contribution is a persistent LlamaIndex report hierarchy. Hybrid search improved report finding on the project team's small evaluation; hierarchy improved access to related evidence pages, not report ranking.
+ZEUS helps Air Force aviation and safety research personnel search and inspect public NTSB report evidence without needing to understand retrieval algorithms. The central research contribution is a persistent LlamaIndex report hierarchy. Hybrid search improved report finding on the project team's small evaluation; hierarchy improved access to related evidence pages, not report ranking.
 
 ## Demonstration sequence
 1. Open Home, search for ERA21LA098 and open the original cited PDF page.
@@ -16,11 +16,12 @@ RITA helps Air Force aviation and safety research personnel search and inspect p
 Rehearse all actions on the chosen build. Do not promise a particular result until reproduced. Keep the demo focused on evidence, not every feature.
 
 ## Build and readiness
+The documentation uses the new project identity. The local executable, folder and launcher retain their existing names until the scheduled local rebrand and regression check.
 - Preferred candidate for rehearsal: `Documents\RITA\RITA Final.bat` (root wrapper for Unified III, loopback port 8776), conditional on owner acceptance. Post-cleanup automated launches and fallback checks passed; first final startup was 68.9 s and second 24.5 s. Allow ample startup time.
 - Immediate fallback: accepted Round 4.5 at `candidates\round45-codex` (18774), retained and post-cleanup tested.
 - Protected fallback: corrected original `site`, `Open RITA Workspace.bat` and `Run Evidence Demo.bat`, using the known two-case evidence-only demonstration. Both remain independently available.
 - Local presentation materials: `Presentation\START HERE.txt`.
-- Close only unneeded RITA instances normally. Do not terminate unrelated processes.
+- Close only unneeded application instances normally. Do not terminate unrelated processes.
 - Keep all user research, shared runtime, models, PDF library, original indexes and recovery manifests intact.
 - All 15 innovations and 22 approved refinements are reported integrated; the current build has not been published as a standalone executable.
 

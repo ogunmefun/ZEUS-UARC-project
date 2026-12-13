@@ -1,4 +1,4 @@
-# Engineering case study | United States Air Force UARC research
+# ZEUS | Engineering case study — United States Air Force UARC research
 
 [Project overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md)
 

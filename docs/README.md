@@ -1,6 +1,6 @@
-# RITA | USAF UARC research documentation
+# ZEUS | USAF UARC research documentation
 
-Technical and presentation records for RITA, a research prototype developed through UARC for a United States Air Force aviation research audience.
+Technical and presentation records for ZEUS, a research prototype developed through UARC for a United States Air Force aviation research audience.
 
 | Document | Purpose |
 | --- | --- |

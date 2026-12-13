@@ -1,8 +1,8 @@
-# USAF UARC research and development record
+# ZEUS | USAF UARC research and development record
 
-RITA's development milestones document the work undertaken for the United States Air Force research presentation through UARC.
+ZEUS development milestones document the work undertaken for the United States Air Force research presentation through UARC.
 
-The historical ledgers describe each milestone as it stood at the time. The current application and evaluation are summarized in the [release record](../RELEASE.md), [architecture](../ARCHITECTURE.md) and [evaluation](../EVALUATION.md).
+On December 12, 2026, the project lead selected ZEUS as the independent project identity. The earlier sponsor label, RITA, remains in historical records and unchanged technical identifiers only. The historical ledgers describe each milestone as it stood at the time. The current application and evaluation are summarized in the [release record](../RELEASE.md), [architecture](../ARCHITECTURE.md) and [evaluation](../EVALUATION.md).
 
 - [December 11: recovery and evidence integrity (I01–I13)](2026-12-11-innovation-ledger.md)
 - [December 12: retrieval, analysis and integration (I14–I32)](2026-12-12-innovation-ledger.md)

@@ -1,4 +1,4 @@
-# Research evaluation | USAF UARC project
+# ZEUS | Research evaluation — USAF UARC project
 
 [Project overview](../README.md) · [Architecture](ARCHITECTURE.md)
 

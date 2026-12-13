@@ -1,10 +1,9 @@
-# UARC Presentation Project
-### RITA — Aviation Research Intelligence
+# ZEUS
+### Aviation Evidence Intelligence System
+
 **United States Air Force (USAF) · UARC Research Project**
 
-**From fragmented accident reports to traceable research evidence.**
-
-RITA is an evidence-centered aviation safety research platform developed as part of a University Affiliated Research Center (UARC) research project for the United States Air Force (USAF). Its intended users are Air Force aviation and safety research personnel, including those without a technical software background. It combines information retrieval, hierarchical document indexing and investigative analysis in a locally hosted web application.
+ZEUS is an evidence-centered aviation safety research platform developed as part of a University Affiliated Research Center (UARC) research project for the United States Air Force (USAF). Its intended users are Air Force aviation and safety research personnel, including those without a technical software background. It combines information retrieval, hierarchical document indexing and investigative analysis in a locally hosted web application.
 
 **Ademide Ogunmefun · Computer Science · UARC Research Project Lead · December 2026**
 
@@ -12,8 +11,8 @@ RITA is an evidence-centered aviation safety research platform developed as part
 
 ---
 
-![RITA homepage, captured during the usability milestone](docs/media/rita-home.png)
-*Actual application capture from the usability milestone. The final integrated candidate retains this workflow and adds the subsequent refinements.*
+![Application homepage, captured during the usability milestone](docs/media/rita-home.png)
+*Actual application capture from the usability milestone, before the ZEUS rebrand. The final integrated candidate retains this workflow and adds the subsequent refinements.*
 
 | Research corpus | Retrieval benchmark | Final candidate |
 | :--- | :--- | :--- |
@@ -26,7 +25,7 @@ Measurements are from the project team's documented local tests, not independent
 
 Aviation investigation reports contain valuable safety findings, but the information is spread across long documents, inconsistent metadata and different report formats. Finding the right report is only the first step: a researcher must also locate the actual supporting passage, understand its context and retain the source for later review.
 
-For the USAF research audience, RITA addresses that workflow as a whole rather than treating it as a generic document chatbot. The research uses public civil aviation investigation records to evaluate evidence discovery and analysis techniques; it does not claim validation on military accident records.
+For the USAF research audience, ZEUS addresses that workflow as a whole rather than treating it as a generic document chatbot. The research uses public civil aviation investigation records to evaluate evidence discovery and analysis techniques; it does not claim validation on military accident records.
 
 ## The solution
 
@@ -37,7 +36,7 @@ For the USAF research audience, RITA addresses that workflow as a whole rather t
 | **Verify** | Page-level source attribution, quotation matching with explicit uncertainty, SHA-256 file-integrity checks. |
 | **Preserve** | Local workspaces, versioned evidence notes, opt-in research history and reviewed HTML/CSV/print exports. |
 
-![RITA search results and supporting source viewer](docs/media/rita-results.png)
+![Application search results and supporting source viewer](docs/media/rita-results.png)
 *Source-first search interface at the usability milestone.*
 
 ## System design
@@ -82,9 +81,9 @@ The hierarchy yielded additional directly cited pages for **15 of 25** target re
 
 ## Project status
 
-**Feature-complete integrated USAF UARC research prototype.** The final local candidate passed reported integrated usability, layout, export and security smoke tests. Presenter-led offline rehearsal and acceptance remain pending. RITA is not an accredited military system and has been evaluated on public NTSB records only.
+**Feature-complete integrated USAF UARC research prototype.** The final local candidate passed reported integrated usability, layout, export and security smoke tests. Presenter-led offline rehearsal and acceptance remain pending. ZEUS is not an accredited military system and has been evaluated on public NTSB records only.
 
-The local demonstration starts with `Documents\RITA\RITA Final.bat` on the configured Windows workstation. This repository currently contains historical source and project documentation; the latest integrated executable is maintained locally, not published here as a reproducible distribution.
+The current local demonstration starts with the existing verified launcher on the configured Windows workstation; see the [release record](docs/RELEASE.md). The local interface and launcher rebrand are pending. This repository currently contains historical source and project documentation; the latest integrated executable is maintained locally, not published here as a reproducible distribution.
 
 ## Documentation
 
