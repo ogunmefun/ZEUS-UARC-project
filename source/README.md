@@ -1,4 +1,6 @@
-# Historical source snapshot
+# Historical source snapshot | RITA UARC research
+
+This historical implementation belongs to the research lineage of RITA, developed for the United States Air Force research audience through UARC.
 
 > **Archive, not the current RITA application.** The files in this directory represent the original document-questioning system retained for recovery and research comparison. The final integrated application uses a different local server, three retrieval modes, LlamaIndex parent–child relationships, a research notebook and a redesigned browser interface. For the current architecture and launch procedure, see the [project overview](../README.md), [architecture](../docs/ARCHITECTURE.md) and [release record](../docs/RELEASE.md). Do not use the instructions below to start the final presentation candidate.
 

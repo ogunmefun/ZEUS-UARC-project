@@ -1,6 +1,6 @@
-# RITA | December 2026 integrated prototype
+# RITA | USAF UARC research prototype — December 2026
 
-**Status:** Feature-complete final candidate, locally tested. Presenter acceptance and rehearsal are pending. This is a research prototype, not a public or independently installable release.
+**Status:** Feature-complete final candidate, locally tested. Presenter acceptance and rehearsal are pending. Developed through UARC for a United States Air Force research audience, this is a research prototype, not a public or independently installable release.
 
 ## Local launch
 

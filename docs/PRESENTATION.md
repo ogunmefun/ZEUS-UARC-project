@@ -1,9 +1,9 @@
-# RITA | Final presentation overview
+# RITA | United States Air Force research presentation
 
-December 14, 2026, 3 PM ET — academic aviation research demonstration.
+December 14, 2026, 3 PM ET — UARC research demonstration for the United States Air Force (USAF).
 
 ## Purpose
-RITA helps aviation personnel search and inspect public NTSB report evidence without needing to understand retrieval algorithms. The central research contribution is a persistent LlamaIndex report hierarchy. Hybrid search improved report finding on the project team's small evaluation; hierarchy improved access to related evidence pages, not report ranking.
+RITA helps Air Force aviation and safety research personnel search and inspect public NTSB report evidence without needing to understand retrieval algorithms. The central research contribution is a persistent LlamaIndex report hierarchy. Hybrid search improved report finding on the project team's small evaluation; hierarchy improved access to related evidence pages, not report ranking.
 
 ## Demonstration sequence
 1. Open Home, search for ERA21LA098 and open the original cited PDF page.

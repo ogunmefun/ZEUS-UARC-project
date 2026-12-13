@@ -1,8 +1,10 @@
-# Research evaluation
+# Research evaluation | USAF UARC project
 
 [Project overview](../README.md) · [Architecture](ARCHITECTURE.md)
 
 ## Question
+The UARC research objective for the United States Air Force audience is to evaluate techniques for locating and exploring traceable aviation safety evidence using public NTSB documents.
+
 Does combining keyword and semantic retrieval improve report discovery, and does hierarchical indexing improve access to the evidence inside a report?
 
 ## Corpus and method

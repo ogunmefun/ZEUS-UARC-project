@@ -1,4 +1,6 @@
-# Research and development record
+# USAF UARC research and development record
+
+RITA's development milestones document the work undertaken for the United States Air Force research presentation through UARC.
 
 The historical ledgers describe each milestone as it stood at the time. The current application and evaluation are summarized in the [release record](../RELEASE.md), [architecture](../ARCHITECTURE.md) and [evaluation](../EVALUATION.md).
 

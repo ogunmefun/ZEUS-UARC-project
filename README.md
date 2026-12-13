@@ -1,11 +1,12 @@
 # UARC Presentation Project
 ### RITA — Aviation Research Intelligence
+**United States Air Force (USAF) · UARC Research Project**
 
 **From fragmented accident reports to traceable research evidence.**
 
-RITA is an evidence-centered aviation safety research platform developed for an academic research project with a nontechnical aviation audience in mind. It combines information retrieval, hierarchical document indexing and investigative analysis in a locally hosted web application.
+RITA is an evidence-centered aviation safety research platform developed as part of a University Affiliated Research Center (UARC) research project for the United States Air Force (USAF). Its intended users are Air Force aviation and safety research personnel, including those without a technical software background. It combines information retrieval, hierarchical document indexing and investigative analysis in a locally hosted web application.
 
-**Ademide Ogunmefun · Computer Science · Project lead · December 2026**
+**Ademide Ogunmefun · Computer Science · UARC Research Project Lead · December 2026**
 
 [Architecture](docs/ARCHITECTURE.md) · [Research evaluation](docs/EVALUATION.md) · [Engineering case study](docs/CASE-STUDY.md) · [Demonstration](docs/PRESENTATION.md)
 
@@ -25,7 +26,7 @@ Measurements are from the project team's documented local tests, not independent
 
 Aviation investigation reports contain valuable safety findings, but the information is spread across long documents, inconsistent metadata and different report formats. Finding the right report is only the first step: a researcher must also locate the actual supporting passage, understand its context and retain the source for later review.
 
-RITA addresses that workflow as a whole rather than treating it as a generic document chatbot.
+For the USAF research audience, RITA addresses that workflow as a whole rather than treating it as a generic document chatbot. The research uses public civil aviation investigation records to evaluate evidence discovery and analysis techniques; it does not claim validation on military accident records.
 
 ## The solution
 
@@ -81,7 +82,7 @@ The hierarchy yielded additional directly cited pages for **15 of 25** target re
 
 ## Project status
 
-**Feature-complete integrated academic prototype.** The final local candidate passed reported integrated usability, layout, export and security smoke tests. Presenter-led offline rehearsal and acceptance remain pending. RITA is not an accredited military system and has been evaluated on public NTSB records only.
+**Feature-complete integrated USAF UARC research prototype.** The final local candidate passed reported integrated usability, layout, export and security smoke tests. Presenter-led offline rehearsal and acceptance remain pending. RITA is not an accredited military system and has been evaluated on public NTSB records only.
 
 The local demonstration starts with `Documents\RITA\RITA Final.bat` on the configured Windows workstation. This repository currently contains historical source and project documentation; the latest integrated executable is maintained locally, not published here as a reproducible distribution.
 

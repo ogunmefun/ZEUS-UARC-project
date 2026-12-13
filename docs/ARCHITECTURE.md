@@ -1,10 +1,10 @@
-# Architecture
+# System architecture | USAF UARC research
 
 [Project overview](../README.md) · [Evaluation](EVALUATION.md)
 
 ## Design goal
 
-Make source-grounded aviation research usable on a constrained Windows workstation while keeping original evidence immutable. The architecture below describes the reported final local implementation, not the historical source snapshot in `source/`.
+Support United States Air Force aviation research personnel through the UARC project by making source-grounded aviation analysis usable on a constrained Windows workstation while keeping original evidence immutable. The architecture below describes the reported final local implementation, not the historical source snapshot in `source/`.
 
 ```mermaid
 flowchart TD

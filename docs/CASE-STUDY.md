@@ -1,11 +1,11 @@
-# Engineering case study
+# Engineering case study | United States Air Force UARC research
 
 [Project overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Evaluation](EVALUATION.md)
 
-**Project lead: Ademide Ogunmefun | Computer Science research | December 2026**
+**Project lead: Ademide Ogunmefun | Computer Science research · USAF UARC project | December 2026**
 
 ## Challenge
-The research began with an existing local document-questioning system and a hierarchical indexing objective. The practical constraints were limited workstation memory, an existing large corpus, unreliable generated summaries and the need for a usable demonstration for aviation personnel without specialist software knowledge.
+The research began with an existing local document-questioning system and a hierarchical indexing objective. The practical constraints were limited workstation memory, an existing large corpus, unreliable generated summaries and the need for a usable research demonstration for United States Air Force aviation personnel without specialist software knowledge.
 
 ## Decisions and outcomes
 

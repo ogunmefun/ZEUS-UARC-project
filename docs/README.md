@@ -1,4 +1,6 @@
-# RITA documentation
+# RITA | USAF UARC research documentation
+
+Technical and presentation records for RITA, a research prototype developed through UARC for a United States Air Force aviation research audience.
 
 | Document | Purpose |
 | --- | --- |
