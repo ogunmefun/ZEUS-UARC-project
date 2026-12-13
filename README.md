@@ -1,5 +1,5 @@
-# RITA
-### Aviation research intelligence
+# UARC Presentation Project
+### RITA — Aviation Research Intelligence
 
 **From fragmented accident reports to traceable research evidence.**
 
