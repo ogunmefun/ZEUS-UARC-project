@@ -9,7 +9,8 @@ Technical and presentation records for ZEUS, a research prototype developed thro
 | [Engineering case study](CASE-STUDY.md) | Design decisions, technical challenges and leadership |
 | [Release record](RELEASE.md) | Final local candidate, launcher, validation and distribution status |
 | [Presentation](PRESENTATION.md) | Demonstration sequence and acceptance checklist |
-| [Development record](development/README.md) | Milestones and contributor attribution |
+| [Development record](development/README.md) | Milestones, project lead and tools used |
+| [Engineering log archive](archive/engineering-logs/README.md) | Day-by-day development logs, kept as written |
 | [Recovery archive](archive/original-backup-readme.md) | Historical source and backup restoration |
 
 Return to the [project overview](../README.md).

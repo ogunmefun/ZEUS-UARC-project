@@ -29,4 +29,4 @@ Choose a destination that does not already exist. Allow space for both the reass
 
 ## External RITA documents and indexes
 
-The complete Documents/index_storage folder (2,116 files) is preserved in the [index-storage supplemental backup](https://github.com/ogunmefun/rita-full-backup-2026-10-31/releases/tag/rita-index-storage-2026-11-01). Download RITA-index-storage.zip and extract it; it contains the original index_storage folder, including documents, summaries, logs, and indexes. SHA-256 file and asset verification accompany the backup. This supplement was added November 1, 2026 before removing the local source folder.
+The complete Documents/index_storage folder (2,116 files) is preserved in the [index-storage supplemental backup](https://github.com/ogunmefun/ZEUS-UARC-project/releases/tag/rita-index-storage-2026-11-01). Download RITA-index-storage.zip and extract it; it contains the original index_storage folder, including documents, summaries, logs, and indexes. SHA-256 file and asset verification accompany the backup. This supplement was added November 1, 2026 before removing the local source folder.

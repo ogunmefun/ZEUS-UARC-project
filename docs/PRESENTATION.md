@@ -38,10 +38,10 @@ The documentation uses the new project identity. The local executable, folder an
 - [ ] Select the final presentation build and freeze changes before the presentation.
 
 ## Supporting evidence
-- [Final integration report](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661876391)
-- [Corrected original-site manifest confirmation](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661886142)
-- [Retrieval and hierarchy benchmark](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7653738018)
-- [PDF attribution correction](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7661565816)
-- [Detailed rehearsal and contingency plan (earlier candidate snapshot)](https://github.com/ogunmefun/rita-full-backup-2026-10-31/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/05-offline-fallback-plan.md)
+- [Final integration report](https://github.com/ogunmefun/ZEUS-UARC-project/issues/4#issuecomment-7661876391)
+- [Corrected original-site manifest confirmation](https://github.com/ogunmefun/ZEUS-UARC-project/issues/4#issuecomment-7661886142)
+- [Retrieval and hierarchy benchmark](https://github.com/ogunmefun/ZEUS-UARC-project/issues/3#issuecomment-7653738018)
+- [PDF attribution correction](https://github.com/ogunmefun/ZEUS-UARC-project/issues/3#issuecomment-7661565816)
+- [Detailed rehearsal and contingency plan (earlier candidate snapshot)](https://github.com/ogunmefun/ZEUS-UARC-project/blob/784e50bfe9e0fb46d2098b9ba89d1a4a3b15bf19/docs/presentation/2026-12-14/05-offline-fallback-plan.md)
 
-Do not present generated summaries as verified answers, infer causation from shared report attributes, claim accident rates from corpus counts or describe this academic prototype as an approved Air Force system. All measurements above are reported by the engineering team. Physical rehearsal remains pending. See the [post-cleanup verification](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/1#issuecomment-7662306046).
+Do not present generated summaries as verified answers, infer causation from shared report attributes, claim accident rates from corpus counts or describe this academic prototype as an approved Air Force system. All measurements above are reported by the engineering team. Physical rehearsal remains pending. See the [post-cleanup verification](https://github.com/ogunmefun/ZEUS-UARC-project/issues/1#issuecomment-7662306046).

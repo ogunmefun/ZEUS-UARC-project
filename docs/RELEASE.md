@@ -46,4 +46,4 @@ Physical offline operation, Windows Explorer launch by the presenter, screen-sha
 
 ## Evidence
 
-[Final integration](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661876391) · [Post-cleanup verification](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/1#issuecomment-7662306046) · [Approved fallback manifest](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661886142)
+[Final integration](https://github.com/ogunmefun/ZEUS-UARC-project/issues/4#issuecomment-7661876391) · [Post-cleanup verification](https://github.com/ogunmefun/ZEUS-UARC-project/issues/1#issuecomment-7662306046) · [Approved fallback manifest](https://github.com/ogunmefun/ZEUS-UARC-project/issues/4#issuecomment-7661886142)
