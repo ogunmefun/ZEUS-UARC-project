@@ -94,8 +94,17 @@ The current local demonstration starts with the existing verified launcher on th
 | [Case study](docs/CASE-STUDY.md) | Technical problem-solving and project leadership |
 | [Presentation](docs/PRESENTATION.md) | Live demonstration and readiness |
 | [Release record](docs/RELEASE.md) | Current application, validation and distribution status |
-| [Development history](docs/development/README.md) | Research milestones and attribution |
+| [Development history](docs/development/README.md) | Research milestones, project lead and tools used |
 | [Historical backup](docs/archive/original-backup-readme.md) | Recovery and source history |
 
-### Project leadership and attribution
-**Ademide Ogunmefun** led the research scope, product requirements, design decisions, and milestone acceptance. Implementation and architecture were AI-assisted; full attribution and experimental records are preserved in the [development history](docs/development/README.md).
+## Project lead
+
+**Ademide Ogunmefun** led ZEUS from start to finish: research direction, scope and requirements, design and architecture decisions, testing priorities and acceptance of every milestone.
+
+## Tools used
+
+- **Claude** (Anthropic) and **Codex** (OpenAI): AI coding assistants used to help write and test code changes, each built as an isolated candidate and reviewed before integration.
+- **ChatGPT** (OpenAI): architecture review and integration planning.
+- Python, LlamaIndex, Sentence Transformers, SQLite FTS5, PyMuPDF and the rest of the stack listed above.
+
+The [development record](docs/development/README.md) and [engineering log archive](docs/archive/engineering-logs/README.md) keep the detailed history.

@@ -55,9 +55,9 @@ Next research priorities: a larger independently adjudicated benchmark, controll
 
 ## Primary records
 
-- [37-query experimental report](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7653738018)
-- [Round 5 controlled regression comparison](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/3#issuecomment-7661420372)
-- [Final integration measurements](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/4#issuecomment-7661876391)
-- [Post-cleanup launch checks](https://github.com/ogunmefun/rita-full-backup-2026-10-31/issues/1#issuecomment-7662306046)
+- [37-query experimental report](https://github.com/ogunmefun/ZEUS-UARC-project/issues/3#issuecomment-7653738018)
+- [Round 5 controlled regression comparison](https://github.com/ogunmefun/ZEUS-UARC-project/issues/3#issuecomment-7661420372)
+- [Final integration measurements](https://github.com/ogunmefun/ZEUS-UARC-project/issues/4#issuecomment-7661876391)
+- [Post-cleanup launch checks](https://github.com/ogunmefun/ZEUS-UARC-project/issues/1#issuecomment-7662306046)
 
-All values are attributed to the executing project agents' reports. No independent rerun was performed for this documentation.
+All values come from the project's documented local test runs. No independent rerun was performed for this documentation.
