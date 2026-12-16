@@ -16,7 +16,7 @@ The research demonstration has concluded. The historical repository is not a sta
 
 ## Continuation
 
-The project lead is available to discuss a funded engagement or employment for further development, integration with authorized institutional datasets, deployment, evaluation, maintenance and support. Further work should have a defined scope, responsibilities, authorization and acceptance criteria.
+The project lead remains interested in advancing this research through continued collaboration, further development, integration with authorized institutional datasets and evaluation of the platform in research settings. Future work would build on the existing research outcomes and explore new opportunities to improve aviation evidence discovery and analysis.
 
 For handoff coordination or continuation discussions, contact the project lead through the appropriate university research channels.
 

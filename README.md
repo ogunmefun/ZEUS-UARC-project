@@ -16,9 +16,9 @@ This repository contains historical project materials; it should not be mistaken
 
 ## Continued development
 
-Potential next steps include integration with authorized data sources, institutional deployment, operational evaluation and continued development of the research workspace. These activities require an agreed scope, authorized access and appropriate resources.
+Potential next steps include integration with authorized data sources, institutional deployment, operational evaluation and continued development of the research workspace. ZEUS reflects a commitment to practical, evidence-centered research and the development of tools that make complex information more accessible.
 
-The project lead is available to discuss employment or a funded continuation engagement for implementation, integration, validation, maintenance and technical support.
+The project lead welcomes opportunities to continue this research, collaborate with aviation research personnel and contribute to the platform's future development.
 
 **Ademide Ogunmefun · Computer Science · UARC Research Project Lead**
 
