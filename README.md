@@ -2,19 +2,24 @@
 
 **United States Air Force (USAF) · University Affiliated Research Center (UARC) research project**
 
-ZEUS is an aviation safety research prototype for finding, examining and organizing evidence from public aviation investigation reports.
+ZEUS is an integrated aviation safety research prototype developed to improve the discovery, examination and organization of evidence from public aviation investigation reports.
 
-## Research overview
+## Research and application
 
-The project explores information retrieval, document organization and evidence-centered research workflows. It is intended for aviation research personnel, including users without a specialist software background.
+The project addresses document retrieval and hierarchical indexing. The integrated application extends this research into a user-facing workspace for searching reports, exploring incident geography, comparing evidence and organizing investigative findings.
 
-**Project status:** Integrated research prototype; development concluded for the current presentation cycle. The project is not an accredited operational Air Force system.
+## Research handoff
 
-## Handoff and access
+The current research cycle has concluded. See [Research handoff](HANDOFF.md) for the distinction between the research objective, the integrated prototype and potential continuation.
 
-Technical implementation, detailed research records, software distribution and recovery materials are subject to the applicable university and sponsored-research agreements and authorization requirements.
+This repository contains historical project materials; it should not be mistaken for a verified standalone distribution of the final prototype. ZEUS is a research prototype, not an accredited operational Air Force system.
 
-For evaluation, implementation access, further development or support, contact the project lead through the appropriate university research channels. This overview does not grant additional software licenses or change existing contractual rights.
+## Continued development
+
+Potential next steps include integration with authorized data sources, institutional deployment, operational evaluation and continued development of the research workspace. These activities require an agreed scope, authorized access and appropriate resources.
+
+The project lead is available to discuss employment or a funded continuation engagement for implementation, integration, validation, maintenance and technical support.
 
 **Ademide Ogunmefun · Computer Science · UARC Research Project Lead**
 
+Distribution and use remain subject to applicable university and sponsored-research agreements. This overview does not alter existing contractual rights or obligations.
